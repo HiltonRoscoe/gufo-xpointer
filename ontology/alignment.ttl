@@ -1,0 +1,33 @@
+@prefix xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# T2 alignment. This module does not import infoset, XML, or Namespaces.
+# alignsWith is not subclass. No infoset class and no xml1:Element is declared.
+# False-owner sentence: a pointer addresses an information item and is not one.
+# The 2001 citation does not include the Second Edition's in-scope namespace items,
+# so the namespace binding is aligned and not subclassed.
+
+<https://hiltonroscoe.com/ns/gufo/xpointer#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpointer#> ;
+    dc:title "XPointer alignment"@en ;
+    rdfs:comment """
+        Same idea, different edition, so markup:alignsWith and not rdfs:subClassOf.
+        Subresource aligns with the information item.
+        Element address aligns with the element information item, not with xml1:Element.
+        Namespace binding aligns with the namespace information item.
+        The document resource aligns with the XML document.
+        An external parsed entity is not aligned with the XML document.
+    """@en .
+
+xpointer:Subresource markup:alignsWith infoset:InformationItem .
+
+xpointer:ElementAddress markup:alignsWith infoset:ElementInformationItem .
+
+xpointer:NamespaceBinding markup:alignsWith infoset:NamespaceInformationItem .
+
+xpointer:XmlDocumentResource markup:alignsWith xml1:Document .

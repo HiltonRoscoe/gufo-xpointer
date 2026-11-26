@@ -1,0 +1,97 @@
+@prefix xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Examples for the pointer module. Imports only the spine.
+# The gate copies these axioms into the ontology that already declares the classes.
+
+<https://hiltonroscoe.com/ns/gufo/xpointer#pointer-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpointer#> ;
+    dc:title "XPointer examples"@en ;
+    rdfs:comment "One language, three recommendations, one document, one shorthand pointer, one element() part, and one xmlns() part that addresses nothing."@en .
+
+xpointer:xPointerLanguage a xpointer:XPointerLanguage .
+
+xpointer:frameworkRecommendation a markup:Recommendation ;
+    rdfs:label "XPointer Framework, 25 March 2003"@en ;
+    markup:defines xpointer:xPointerLanguage .
+
+xpointer:elementRecommendation a markup:Recommendation ;
+    rdfs:label "XPointer element() Scheme, 25 March 2003"@en ;
+    markup:defines xpointer:xPointerLanguage .
+
+xpointer:xmlnsRecommendation a markup:Recommendation ;
+    rdfs:label "XPointer xmlns() Scheme, 25 March 2003"@en ;
+    markup:defines xpointer:xPointerLanguage .
+
+xpointer:elementSchemeName a xpointer:UnqualifiedSchemeName ;
+    xpointer:localPart "element" .
+
+xpointer:xmlnsSchemeName a xpointer:UnqualifiedSchemeName ;
+    xpointer:localPart "xmlns" .
+
+xpointer:elementScheme a xpointer:ElementScheme ;
+    xpointer:localPart "element" ;
+    xpointer:hasSchemeName xpointer:elementSchemeName .
+
+xpointer:xmlnsScheme a xpointer:XmlnsScheme ;
+    xpointer:localPart "xmlns" ;
+    xpointer:hasSchemeName xpointer:xmlnsSchemeName .
+
+xpointer:sampleDocument a xpointer:XmlDocumentResource .
+
+xpointer:sampleAddress a xpointer:ElementAddress ;
+    xpointer:inResource xpointer:sampleDocument .
+
+xpointer:sampleDtdId a xpointer:DtdDeterminedIdentifier .
+
+xpointer:sampleShorthand a xpointer:ShorthandPointer ;
+    xpointer:nameToken "intro" ;
+    xpointer:usesIdentifier xpointer:sampleDtdId ;
+    xpointer:addresses xpointer:sampleAddress .
+
+xpointer:sampleSteps a xpointer:ChildSequence .
+
+xpointer:sampleElementData a xpointer:ElementSchemeData ;
+    xpointer:nameToken "intro" ;
+    xpointer:hasChildSequence xpointer:sampleSteps .
+
+xpointer:sampleElementPart a xpointer:ElementPointerPart ;
+    xpointer:hasScheme xpointer:elementScheme ;
+    xpointer:hasSchemeData xpointer:sampleElementData ;
+    xpointer:addresses xpointer:sampleAddress .
+
+xpointer:sampleXmlnsData a xpointer:XmlnsSchemeData .
+
+xpointer:sampleBinding a xpointer:NamespaceBinding ;
+    xpointer:prefix "abc" ;
+    xpointer:namespaceName "http://example.com/ns/abc" .
+
+xpointer:sampleXmlnsPart a xpointer:XmlnsPointerPart ;
+    xpointer:hasScheme xpointer:xmlnsScheme ;
+    xpointer:hasSchemeData xpointer:sampleXmlnsData ;
+    xpointer:contributesBinding xpointer:sampleBinding .
+
+xpointer:sampleSchemePointer a xpointer:SchemeBasedPointer ;
+    xpointer:hasPointerPart xpointer:sampleXmlnsPart , xpointer:sampleElementPart .
+
+xpointer:xmlNamespaceBinding a xpointer:NamespaceBinding ;
+    xpointer:prefix "xml" ;
+    xpointer:namespaceName "http://www.w3.org/XML/1998/namespace" .
+
+xpointer:initialContext a xpointer:NamespaceBindingContext ;
+    xpointer:hasBinding xpointer:xmlNamespaceBinding .
+
+xpointer:sampleEvaluation a xpointer:PointerEvaluation ;
+    xpointer:appliedTo xpointer:sampleDocument ;
+    xpointer:evaluatesPointer xpointer:sampleShorthand .
+
+xpointer:sampleProcessor a xpointer:XPointerProcessor ;
+    gufo:participatedIn xpointer:sampleEvaluation ;
+    xpointer:documentsScheme xpointer:elementScheme , xpointer:xmlnsScheme .
+
+xpointer:sampleApplication a xpointer:Application ;
+    xpointer:usesProcessor xpointer:sampleProcessor .
