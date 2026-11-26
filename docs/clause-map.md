@@ -12,7 +12,7 @@ Extractor section ids are stolen by definition anchors in these HTML files (`dt-
 | --- | --- | --- | --- |
 | XML Information Set. World Wide Web Consortium, 2001. | XML Information Set (Second Edition), 4 February 2004 (`gufo-infoset` `79df01ee`) | T2 | `markup:alignsWith`. Not imported. Not subclassed. |
 | Extensible Markup Language (XML) 1.0 (Second Edition). World Wide Web Consortium, 2000. | XML 1.0 (Fifth Edition, 26 November 2008) | T2 | `markup:alignsWith` for the document only. `xml1:Element` is not declared. |
-| Namespaces in XML. World Wide Web Consortium, 1999. | Namespaces in XML 1.0 (Third Edition, 8 December 2009) | T2 | Citation. Not imported. |
+| Namespaces in XML. World Wide Web Consortium, 1999. | Namespaces in XML 1.0 (Third Edition, 8 December 2009) | T2 | `markup:alignsWith` from `NamespaceBinding` to `xmlns:PrefixBinding`. Not imported. `xmlns:PrefixBinding` is not declared. |
 | XML Schema Part 1. World Wide Web Consortium, 2001. | none | T4 | The schema-determined identifier names the base-type walk. Schema properties are not redeclared. |
 | RFC 2396 (1995), RFC 3023 (2001), RFC 2119, RFC 2732, RFC 2279, Unicode Standard (no edition) | none | T4 | Citation. No URI class and no media-type class. |
 

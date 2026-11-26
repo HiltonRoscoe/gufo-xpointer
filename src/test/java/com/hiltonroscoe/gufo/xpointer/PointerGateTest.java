@@ -60,6 +60,10 @@ class PointerGateTest {
                     "infoset:NamespaceInformationItem a owl:Class",
                     "<https://hiltonroscoe.com/ns/gufo/infoset#InformationItem> a owl:Class",
                     "<https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem> a owl:Class",
+                    "xmlns:PrefixBinding a owl:Class",
+                    "<https://hiltonroscoe.com/ns/gufo/xmlns#PrefixBinding> a owl:Class",
+                    "rdfs:subClassOf xmlns:PrefixBinding",
+                    "rdfs:subClassOf <https://hiltonroscoe.com/ns/gufo/xmlns#PrefixBinding>",
                     "xptr:XpointerScheme a owl:Class")) {
                 assertFalse(text.contains(banned), file + " " + banned);
             }

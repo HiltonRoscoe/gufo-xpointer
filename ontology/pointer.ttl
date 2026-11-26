@@ -12,6 +12,7 @@
 # Infoset 2001 is not the Second Edition of 4 February 2004. T2. Not imported.
 # XML 1.0 Second Edition (2000) is not the Fifth Edition. T2. Not imported.
 # Namespaces in XML (1999) is not the Third Edition of 8 December 2009. T2. Not imported.
+# xmlns:PrefixBinding is not declared in this module.
 # A pointer addresses information items. It is not a subclass of an information item,
 # and it is not xml1:Element. Those classes are not redeclared.
 # The xpointer() scheme is not a class in this module.
@@ -387,7 +388,7 @@ xptr:NamespaceBinding a owl:Class , gufo:AbstractIndividualType ;
     rdfs:label "namespace binding"@en ;
     skos:definition "A pair of a namespace prefix and a namespace name, used while interpreting qualified scheme names and qualified names in pointer data."@en ;
     cov:clauseNumber "fw-1.2" , "fw-3.4" ;
-    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a relator. Aligned with the namespace information item. Not a subclass of it."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a relator. Aligned with the namespace information item and with xmlns:PrefixBinding. Not a subclass of either. xmlns:PrefixBinding is not declared in this ontology."@en ;
     rdfs:subClassOf [
         a owl:Restriction ;
         owl:onProperty xptr:prefix ;

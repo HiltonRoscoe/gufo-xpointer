@@ -2,15 +2,20 @@
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
 @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
 # T2 alignment. This module does not import infoset, XML, or Namespaces.
 # alignsWith is not subclass. No infoset class and no xml1:Element is declared.
+# xmlns:PrefixBinding is not declared here.
 # False-owner sentence: a pointer addresses an information item and is not one.
 # The 2001 citation does not include the Second Edition's in-scope namespace items,
 # so the namespace binding is aligned and not subclassed.
+# Namespaces of 1999 is not the Third Edition of 8 December 2009. The binding
+# aligns with xmlns:PrefixBinding and is not that class. An xmlns() part can
+# contribute a binding; PrefixBinding holds by definition, without a declaration.
 
 <https://hiltonroscoe.com/ns/gufo/xptr#alignment> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/xptr#> ;
@@ -19,7 +24,8 @@
         Same idea, different edition, so markup:alignsWith and not rdfs:subClassOf.
         Subresource aligns with the information item.
         Element address aligns with the element information item, not with xml1:Element.
-        Namespace binding aligns with the namespace information item.
+        Namespace binding aligns with the namespace information item and with
+        xmlns:PrefixBinding. That class is not declared in this ontology.
         The document resource aligns with the XML document.
         An external parsed entity is not aligned with the XML document.
     """@en .
@@ -29,5 +35,7 @@ xptr:Subresource markup:alignsWith infoset:InformationItem .
 xptr:ElementAddress markup:alignsWith infoset:ElementInformationItem .
 
 xptr:NamespaceBinding markup:alignsWith infoset:NamespaceInformationItem .
+
+xptr:NamespaceBinding markup:alignsWith xmlns:PrefixBinding .
 
 xptr:XmlDocumentResource markup:alignsWith xml1:Document .

@@ -12,7 +12,7 @@ The pin is three W3C Recommendations of 25 March 2003, one ontology:
 
 The xpointer() scheme is a 2002 work in progress. It is not a Recommendation and it is not encoded. The errata list for these recommendations had no correction in force; it is a citation, not an erratum that amends.
 
-A pointer addresses information items. The recommendations cite XML Information Set (2001). The modeled information-set ontology is the Second Edition of 4 February 2004 (`gufo-infoset` `79df01ee3c2f90f9bda295dac64bb0a4145d7ff6`), so that ontology is not imported. The same test keeps XML 1.0 at the Second Edition of 2000 against the modeled Fifth Edition, and Namespaces in XML at the 1999 entry against the Third Edition of 8 December 2009. Alignment is `markup:alignsWith`. This ontology does not redeclare an information-item class and does not declare `xml1:Element`.
+A pointer addresses information items. The recommendations cite XML Information Set (2001). The modeled information-set ontology is the Second Edition of 4 February 2004 (`gufo-infoset` `79df01ee3c2f90f9bda295dac64bb0a4145d7ff6`), so that ontology is not imported. The same test keeps XML 1.0 at the Second Edition of 2000 against the modeled Fifth Edition, and Namespaces in XML at the 1999 entry against the Third Edition of 8 December 2009. Alignment is `markup:alignsWith`. The namespace binding aligns with the namespace information item and with `xmlns:PrefixBinding`. This ontology does not redeclare an information-item class, does not declare `xml1:Element`, and does not declare `xmlns:PrefixBinding`.
 
 The gate re-extracts each `.html`, `.htm`, `.xhtml`, `.xml`, and `.txt` file under `references/` and compares it with `ontology/extracted-manifest.txt` and `ontology/provisions.tsv`. `gufo-harness-html` is a test dependency.
 
@@ -32,7 +32,7 @@ ontology/foundational.ttl      Phase 1 spine. Imports gUFO and markup. No domain
 ontology/foundational-abox.ttl Phase 1 examples. Empty
 ontology/pointer.ttl           The language: pointers, schemes, resources, evaluation
 ontology/pointer-abox.ttl      One document, one shorthand, one element() part, one xmlns() part
-ontology/alignment.ttl         alignsWith for the information item, the element item, the namespace item, and the XML document
+ontology/alignment.ttl         alignsWith for the information item, the element item, the namespace item, the prefix binding, and the XML document
 ontology/citations.ttl         Edition record. Not imported by the spine
 ontology/clauses.ttl           Leaf manifest
 ontology/coverage.ttl          One Coverage- entry per leaf

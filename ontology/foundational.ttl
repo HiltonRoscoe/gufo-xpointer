@@ -36,7 +36,8 @@
         Namespaces in XML. Cited edition "Namespaces in XML. World Wide Web
         Consortium, 1999." The modeled ontology is Namespaces in XML 1.0 (Third
         Edition, 8 December 2009) at https://hiltonroscoe.com/ns/gufo/xmlns#.
-        T2. Not imported.
+        T2. Not imported. The namespace binding aligns with xmlns:PrefixBinding.
+        That class is not declared here.
 
         XML Schema Part 1 (2001), RFC 2396, RFC 3023, RFC 2119, RFC 2732, RFC 2279,
         and the undated Unicode Standard have no ontology of the cited edition.

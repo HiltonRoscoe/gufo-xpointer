@@ -92,6 +92,18 @@ xptr:cq-binding-aligns a cq:Question ;
         ASK { xptr:NamespaceBinding markup:alignsWith infoset:NamespaceInformationItem }
         """ .
 
+xptr:cq-binding-aligns-prefix a cq:Question ;
+    cq:id "binding-aligns-with-prefix-binding" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        PREFIX xmlns: <https://hiltonroscoe.com/ns/gufo/xmlns#>
+        ASK { xptr:NamespaceBinding markup:alignsWith xmlns:PrefixBinding }
+        """ .
+
 xptr:cq-document-aligns a cq:Question ;
     cq:id "document-resource-aligns-with-xml-document" ;
     cq:polarity "positive" ;
