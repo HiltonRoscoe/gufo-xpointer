@@ -1,0 +1,609 @@
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Edition test, before any domain axiom. Same rows as the spine.
+# Infoset 2001 is not the Second Edition of 4 February 2004. T2. Not imported.
+# XML 1.0 Second Edition (2000) is not the Fifth Edition. T2. Not imported.
+# Namespaces in XML (1999) is not the Third Edition of 8 December 2009. T2. Not imported.
+# xmlns:PrefixBinding is not declared in this module.
+# A pointer addresses information items. It is not a subclass of an information item,
+# and it is not xml1:Element. Those classes are not redeclared.
+# The xpointer() scheme is not a class in this module.
+# This module imports only the spine, so the OWL load does not fetch this module IRI.
+
+<https://hiltonroscoe.com/ns/gufo/xptr#pointer> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xptr#> ;
+    dc:title "XPointer language"@en ;
+    rdfs:comment """
+        One language for three Recommendations of 25 March 2003: the Framework,
+        the element() scheme, and the xmlns() scheme. Definitions are original wording.
+        Left-to-right scheme evaluation, the nth-child walk, circumflex escaping,
+        and the recursive schema base-type walk are named in class comments.
+        They are not OWL functions.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Language
+# ---------------------------------------------------------------------------
+
+xptr:XPointerLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XPointer language"@en ;
+    skos:definition "The rule-set of the XPointer Framework together with the element() scheme and the xmlns() scheme. The four XML media types that use this framework as a fragment-identifier language are named by RFC 3023 and are not a class."@en ;
+    cov:clauseNumber "fw-1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The xpointer() scheme is not part of this language."@en .
+
+# ---------------------------------------------------------------------------
+# Resources a pointer is applied to
+# ---------------------------------------------------------------------------
+
+xptr:XmlResource a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "XML resource"@en ;
+    skos:definition "An XML document or an external parsed entity to which a pointer is applied."@en ;
+    cov:clauseNumber "fw-3" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A resource is a functional complex of its parts."@en .
+
+xptr:XmlDocumentResource a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xptr:XmlResource ;
+    rdfs:label "XML document resource"@en ;
+    skos:definition "An XML resource that is a document, with one document element."@en ;
+    cov:clauseNumber "fw-2" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. Aligned with the XML document class. Not a markup element."@en .
+
+xptr:ExternalParsedEntity a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf xptr:XmlResource ;
+    rdfs:label "external parsed entity"@en ;
+    skos:definition "An XML resource that is an external parsed entity. It has one or more top-level elements and no document element."@en ;
+    cov:clauseNumber "fw-2" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. The framework extends the information set with those top-level elements. This class is not an unparsed entity."@en .
+
+xptr:XmlDocumentResource owl:disjointWith xptr:ExternalParsedEntity .
+
+xptr:XPointerProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "XPointer processor"@en ;
+    skos:definition "A software component that identifies subresources of an XML resource by applying a pointer to it."@en ;
+    cov:clauseNumber "fw-1.2" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. No finer gUFO class applies: a software component is not a functional complex, a collection, or a quantity."@en .
+
+xptr:Application a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "application"@en ;
+    skos:definition "A software component that uses an XPointer processor because it needs XML subresources. What it does with those subresources is defined by the application's own data format."@en ;
+    cov:clauseNumber "fw-1.2" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. No finer gUFO class applies: a software component is not a functional complex, a collection, or a quantity."@en .
+
+xptr:XPointerProcessor owl:disjointWith xptr:Application .
+xptr:XPointerProcessor owl:disjointWith xptr:XmlResource .
+xptr:Application owl:disjointWith xptr:XmlResource .
+
+# ---------------------------------------------------------------------------
+# Pointers, parts, and schemes
+# ---------------------------------------------------------------------------
+
+xptr:Pointer a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "pointer"@en ;
+    skos:definition "A string that conforms to the XPointer Framework. It is shorthand or it is scheme-based."@en ;
+    cov:clauseNumber "fw-1.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A pointer is not the information item it addresses, and it is not a relator."@en .
+
+xptr:ShorthandPointer a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:Pointer ;
+    rdfs:label "shorthand pointer"@en ;
+    skos:definition "A pointer that is a single name token. It addresses at most one element, the first in document order whose identifier matches that token. Document order is not an OWL function. Failure to address an element is an identification failure, and the absence of an address is not inferred to be that failure."@en ;
+    cov:clauseNumber "fw-3.1" , "fw-3.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xptr:nameToken ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:string
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty xptr:addresses ;
+        owl:allValuesFrom xptr:ElementAddress
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty xptr:addresses ;
+        owl:maxCardinality "1"^^xsd:nonNegativeInteger
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty xptr:usesIdentifier ;
+        owl:someValuesFrom xptr:Identifier
+    ] .
+
+xptr:SchemeBasedPointer a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:Pointer ;
+    rdfs:label "scheme-based pointer"@en ;
+    skos:definition "A pointer made of one or more pointer parts. A processor considers the parts from left to right and reports the first part that identifies a subresource. That order is not an OWL function. If no part identifies a subresource, the outcome is an identification failure, and the absence of an address is not inferred to be that failure."@en ;
+    cov:clauseNumber "fw-3.1" , "fw-3.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A part the processor does not support is skipped. Skipping is not an OWL function."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xptr:hasPointerPart ;
+        owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] .
+
+xptr:ShorthandPointer owl:disjointWith xptr:SchemeBasedPointer .
+
+xptr:PointerPart a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "pointer part"@en ;
+    skos:definition "One scheme name and the scheme data in parentheses that follows it. Balanced parentheses and a doubled circumflex are the character escapes. Those character mappings are not OWL functions."@en ;
+    cov:clauseNumber "fw-1.2" , "fw-3.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A pointer part is not the pointer and not the subresource."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xptr:hasScheme ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xptr:Scheme
+    ] .
+
+xptr:ElementPointerPart a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:PointerPart ;
+    rdfs:label "element() pointer part"@en ;
+    skos:definition "A pointer part whose scheme is element(). It addresses at most one element. Finding nothing is not a framework error. The part simply identifies no subresource."@en ;
+    cov:clauseNumber "el-3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The element() scheme does not use the namespace binding context."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xptr:hasScheme ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xptr:ElementScheme
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty xptr:hasSchemeData ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xptr:ElementSchemeData
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty xptr:addresses ;
+        owl:allValuesFrom xptr:ElementAddress
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty xptr:addresses ;
+        owl:maxCardinality "1"^^xsd:nonNegativeInteger
+    ] .
+
+xptr:XmlnsPointerPart a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:PointerPart ;
+    rdfs:label "xmlns() pointer part"@en ;
+    skos:definition "A pointer part whose scheme is xmlns(). It contributes one namespace binding for pointer parts to its right and identifies no subresource, so evaluation continues. Attempts to rebind the xml prefix, the xmlns prefix, the XML namespace, or the xmlns namespace have no effect. That filter is not a cardinality."@en ;
+    cov:clauseNumber "ns-3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The xmlns() scheme text writes the XML namespace with a single slash after the scheme. The value used here is the Framework value, http://www.w3.org/XML/1998/namespace. The example that follows an xmlns() part with the xpointer() scheme is not axiomatized."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xptr:hasScheme ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xptr:XmlnsScheme
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty xptr:hasSchemeData ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xptr:XmlnsSchemeData
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty xptr:contributesBinding ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xptr:NamespaceBinding
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty xptr:addresses ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] .
+
+xptr:ElementPointerPart owl:disjointWith xptr:XmlnsPointerPart .
+xptr:Pointer owl:disjointWith xptr:PointerPart .
+
+xptr:Scheme a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "scheme"@en ;
+    skos:definition "A named pointer-data format defined by a specification. An unqualified scheme name is reserved for a W3C Recommendation. A qualified name is the extension point for other media types."@en ;
+    cov:clauseNumber "fw-1.2" , "fw-3.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The scheme is not the pointer part and not the element."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xptr:hasSchemeName ;
+        owl:someValuesFrom xptr:SchemeName
+    ] .
+
+xptr:ElementScheme a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:Scheme ;
+    rdfs:label "element() scheme"@en ;
+    skos:definition "The scheme whose local name is element. Its data is a name token, a child sequence, or both."@en ;
+    cov:clauseNumber "el-1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xptr:localPart ;
+        owl:hasValue "element"
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty xptr:hasSchemeName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xptr:UnqualifiedSchemeName
+    ] .
+
+xptr:XmlnsScheme a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:Scheme ;
+    rdfs:label "xmlns() scheme"@en ;
+    skos:definition "The scheme whose local name is xmlns. Its data pairs a prefix with a namespace name."@en ;
+    cov:clauseNumber "ns-1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xptr:localPart ;
+        owl:hasValue "xmlns"
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty xptr:hasSchemeName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xptr:UnqualifiedSchemeName
+    ] .
+
+xptr:ElementScheme owl:disjointWith xptr:XmlnsScheme .
+xptr:Pointer owl:disjointWith xptr:Scheme .
+xptr:PointerPart owl:disjointWith xptr:Scheme .
+
+xptr:SchemeName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "scheme name"@en ;
+    skos:definition "The abstract name of a scheme: a local part, and a namespace name when the name is qualified. The prefix is resolved in the namespace binding context. That lookup is not an OWL function."@en ;
+    cov:clauseNumber "fw-3.1" , "fw-3.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xptr:localPart ;
+        owl:someValuesFrom xsd:string
+    ] .
+
+xptr:UnqualifiedSchemeName a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:SchemeName ;
+    rdfs:label "unqualified scheme name"@en ;
+    skos:definition "A scheme name with a local part and no namespace name. The Framework reserves unqualified names for schemes defined in W3C Recommendations."@en ;
+    cov:clauseNumber "fw-3.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xptr:schemeNamespaceName ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger
+    ] .
+
+xptr:SchemeData a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "scheme data"@en ;
+    skos:definition "The data inside the parentheses of a pointer part, after circumflex escapes are read. The escape mapping is not an OWL function."@en ;
+    cov:clauseNumber "fw-3.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xptr:ElementSchemeData a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:SchemeData ;
+    rdfs:label "element() scheme data"@en ;
+    skos:definition "Scheme data that is a name token, a child sequence, or a name token followed by a child sequence. If either part fails to locate an element, the pointer part identifies nothing."@en ;
+    cov:clauseNumber "el-3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en ;
+    rdfs:subClassOf [
+        a owl:Class ;
+        owl:unionOf (
+            [
+                a owl:Restriction ;
+                owl:onProperty xptr:nameToken ;
+                owl:someValuesFrom xsd:string
+            ]
+            [
+                a owl:Restriction ;
+                owl:onProperty xptr:hasChildSequence ;
+                owl:someValuesFrom xptr:ChildSequence
+            ]
+        )
+    ] .
+
+xptr:XmlnsSchemeData a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:SchemeData ;
+    rdfs:label "xmlns() scheme data"@en ;
+    skos:definition "Scheme data that pairs a prefix with an escaped namespace name. Data that does not match that shape contributes no binding."@en ;
+    cov:clauseNumber "ns-3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The prefix and the namespace name are carried by the namespace binding the part contributes."@en .
+
+xptr:ElementSchemeData owl:disjointWith xptr:XmlnsSchemeData .
+
+xptr:ChildSequence a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "child sequence"@en ;
+    skos:definition "A sequence of positive integers separated by slashes. Each integer n selects the nth child element of the element already reached. The integer after the first slash selects a top-level element: the document element, or one root element of an external parsed entity. That walk is not an OWL function."@en ;
+    cov:clauseNumber "el-3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+# ---------------------------------------------------------------------------
+# What a pointer addresses
+# ---------------------------------------------------------------------------
+
+xptr:Subresource a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "subresource"@en ;
+    skos:definition "An information item identified inside an XML resource. A pointer addresses subresources. The subresource is not the pointer and not the markup element."@en ;
+    cov:clauseNumber "fw-1.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Aligned with the information item. Not a subclass of it, because the cited information set is the 2001 edition."@en .
+
+xptr:ElementAddress a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:Subresource ;
+    rdfs:label "element address"@en ;
+    skos:definition "A subresource that is an element information item. A shorthand pointer and an element() part address at most one of these."@en ;
+    cov:clauseNumber "fw-3.2" , "el-3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Aligned with the element information item. Not xml1:Element, which is not declared here."@en .
+
+xptr:Pointer owl:disjointWith xptr:Subresource .
+xptr:PointerPart owl:disjointWith xptr:Subresource .
+
+xptr:Identifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "identifier"@en ;
+    skos:definition "A value that identifies an element information item for a shorthand pointer: schema-determined, DTD-determined, or externally determined."@en ;
+    cov:clauseNumber "fw-3.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. One element may carry more than one of these. They are different individuals."@en .
+
+xptr:SchemaDeterminedIdentifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:Identifier ;
+    rdfs:label "schema-determined identifier"@en ;
+    skos:definition "An identifier taken from a schema type named ID in the XML Schema namespace, including a type reached by following base types. That recursive walk belongs to XML Schema Part 1 (2001), which has no ontology, so the walk is not axiomatized and the schema properties are not redeclared."@en ;
+    cov:clauseNumber "fw-2" , "fw-3.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xptr:DtdDeterminedIdentifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:Identifier ;
+    rdfs:label "DTD-determined identifier"@en ;
+    skos:definition "An identifier taken from an attribute whose DTD type is ID, using the normalized value of that attribute."@en ;
+    cov:clauseNumber "fw-3.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xptr:ExternallyDeterminedIdentifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xptr:Identifier ;
+    rdfs:label "externally-determined identifier"@en ;
+    skos:definition "An identifier supplied for an element by means other than a DTD or a schema."@en ;
+    cov:clauseNumber "fw-3.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xptr:SchemaDeterminedIdentifier owl:disjointWith xptr:DtdDeterminedIdentifier .
+xptr:SchemaDeterminedIdentifier owl:disjointWith xptr:ExternallyDeterminedIdentifier .
+xptr:DtdDeterminedIdentifier owl:disjointWith xptr:ExternallyDeterminedIdentifier .
+
+# ---------------------------------------------------------------------------
+# Namespace binding. Not a relator: the prefix and the namespace name are
+# abstract, and a relator would have to mediate two endurants.
+# ---------------------------------------------------------------------------
+
+xptr:NamespaceBinding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "namespace binding"@en ;
+    skos:definition "A pair of a namespace prefix and a namespace name, used while interpreting qualified scheme names and qualified names in pointer data."@en ;
+    cov:clauseNumber "fw-1.2" , "fw-3.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a relator. Aligned with the namespace information item and with xmlns:PrefixBinding. Not a subclass of either. xmlns:PrefixBinding is not declared in this ontology."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xptr:prefix ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:string
+    ] , [
+        a owl:Restriction ;
+        owl:onProperty xptr:namespaceName ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onDataRange xsd:string
+    ] .
+
+xptr:NamespaceBindingContext a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "namespace binding context"@en ;
+    skos:definition "The bindings in force while a pointer part is interpreted. The context before the first part contains the prefix xml bound to the XML namespace. A binding contributes to parts on its right unless the scheme says otherwise. Overriding an existing prefix, and carrying bindings to the right, are not OWL functions."@en ;
+    cov:clauseNumber "fw-1.2" , "fw-3.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+# ---------------------------------------------------------------------------
+# Constraints and failures
+# ---------------------------------------------------------------------------
+
+xptr:FrameworkConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "framework conformance"@en ;
+    skos:definition "The rule that an XPointer processor conforms to the Framework, reports framework errors to the application, and documents every additional scheme it supports. The Framework defines no minimum conformance level beyond itself."@en ;
+    cov:clauseNumber "fw-2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The tabulated information-set and schema properties are inputs a processor may use. They are not redeclared. Schema properties belong to XML Schema Part 1 (2001), which has no ontology."@en .
+
+xptr:ElementSchemeConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "element() scheme conformance"@en ;
+    skos:definition "The rule that a processor which claims the element() scheme implements that scheme's name and data."@en ;
+    cov:clauseNumber "el-2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xptr:XmlnsSchemeConformance a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "xmlns() scheme conformance"@en ;
+    skos:definition "The rule that a processor which claims the xmlns() scheme implements that scheme's name and data, including the reserved-prefix filters that leave the binding context unchanged."@en ;
+    cov:clauseNumber "ns-2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+xptr:PointerError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "pointer error"@en ;
+    skos:definition "A situation in which a pointer violates the Framework syntax or fails to identify a subresource. The processor reports it to the application. The application chooses whether to stop."@en ;
+    cov:clauseNumber "fw-1.2" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en .
+
+xptr:SyntaxError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xptr:PointerError ;
+    rdfs:label "syntax error"@en ;
+    skos:definition "A pointer error in which the string is not a pointer. A missing syntactic property is not inferred to be this situation."@en ;
+    cov:clauseNumber "fw-3.1" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en .
+
+xptr:IdentificationFailure a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xptr:PointerError ;
+    rdfs:label "identification failure"@en ;
+    skos:definition "A pointer error in which a shorthand pointer, or a scheme-based pointer as a whole, identifies no subresource. An element() part that identifies nothing is not this error. The absence of an address is not inferred to be this situation."@en ;
+    cov:clauseNumber "fw-3.2" , "fw-3.3" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en .
+
+xptr:SyntaxError owl:disjointWith xptr:IdentificationFailure .
+
+# ---------------------------------------------------------------------------
+# Evaluation
+# ---------------------------------------------------------------------------
+
+xptr:PointerEvaluation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "pointer evaluation"@en ;
+    skos:definition "An event in which an XPointer processor applies a pointer to an XML resource and reports the subresources identified, or reports an error."@en ;
+    cov:clauseNumber "fw-3" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The processor participates in the event. The processor is not the event."@en ;
+    rdfs:subClassOf [
+        a owl:Restriction ;
+        owl:onProperty xptr:appliedTo ;
+        owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+        owl:onClass xptr:XmlResource
+    ] .
+
+# ---------------------------------------------------------------------------
+# Properties
+# ---------------------------------------------------------------------------
+
+xptr:addresses a owl:ObjectProperty ;
+    rdfs:label "addresses"@en ;
+    skos:definition "Relates a pointer or a pointer part to a subresource it identifies."@en ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( xptr:Pointer xptr:PointerPart ) ] ;
+    rdfs:range xptr:Subresource ;
+    cov:clauseNumber "fw-1.2" .
+
+xptr:hasPointerPart a owl:ObjectProperty ;
+    rdfs:label "has pointer part"@en ;
+    skos:definition "Relates a scheme-based pointer to one of its pointer parts."@en ;
+    rdfs:domain xptr:SchemeBasedPointer ;
+    rdfs:range xptr:PointerPart ;
+    cov:clauseNumber "fw-3.3" .
+
+xptr:hasScheme a owl:ObjectProperty ;
+    rdfs:label "has scheme"@en ;
+    skos:definition "Relates a pointer part to the scheme that governs its data."@en ;
+    rdfs:domain xptr:PointerPart ;
+    rdfs:range xptr:Scheme ;
+    cov:clauseNumber "fw-3.1" .
+
+xptr:hasSchemeName a owl:ObjectProperty ;
+    rdfs:label "has scheme name"@en ;
+    skos:definition "Relates a scheme to its abstract name."@en ;
+    rdfs:domain xptr:Scheme ;
+    rdfs:range xptr:SchemeName ;
+    cov:clauseNumber "fw-3.3" .
+
+xptr:hasSchemeData a owl:ObjectProperty ;
+    rdfs:label "has scheme data"@en ;
+    skos:definition "Relates a pointer part to the data inside its parentheses."@en ;
+    rdfs:domain xptr:PointerPart ;
+    rdfs:range xptr:SchemeData ;
+    cov:clauseNumber "fw-3.1" .
+
+xptr:hasChildSequence a owl:ObjectProperty ;
+    rdfs:label "has child sequence"@en ;
+    skos:definition "Relates element() scheme data to the child sequence it carries."@en ;
+    rdfs:domain xptr:ElementSchemeData ;
+    rdfs:range xptr:ChildSequence ;
+    cov:clauseNumber "el-3" .
+
+xptr:usesIdentifier a owl:ObjectProperty ;
+    rdfs:label "uses identifier"@en ;
+    skos:definition "Relates a shorthand pointer to an identifier it matches."@en ;
+    rdfs:domain xptr:ShorthandPointer ;
+    rdfs:range xptr:Identifier ;
+    cov:clauseNumber "fw-3.2" .
+
+xptr:hasBinding a owl:ObjectProperty ;
+    rdfs:label "has binding"@en ;
+    skos:definition "Relates a namespace binding context to a binding it contains."@en ;
+    rdfs:domain xptr:NamespaceBindingContext ;
+    rdfs:range xptr:NamespaceBinding ;
+    cov:clauseNumber "fw-3.4" .
+
+xptr:contributesBinding a owl:ObjectProperty ;
+    rdfs:label "contributes binding"@en ;
+    skos:definition "Relates an xmlns() pointer part to the namespace binding it adds."@en ;
+    rdfs:domain xptr:XmlnsPointerPart ;
+    rdfs:range xptr:NamespaceBinding ;
+    cov:clauseNumber "ns-3" .
+
+xptr:inResource a owl:ObjectProperty ;
+    rdfs:label "in resource"@en ;
+    skos:definition "Relates a subresource to the XML resource it is inside."@en ;
+    rdfs:domain xptr:Subresource ;
+    rdfs:range xptr:XmlResource ;
+    cov:clauseNumber "fw-3" .
+
+xptr:appliedTo a owl:ObjectProperty ;
+    rdfs:label "applied to"@en ;
+    skos:definition "Relates a pointer evaluation to the XML resource that was the input."@en ;
+    rdfs:domain xptr:PointerEvaluation ;
+    rdfs:range xptr:XmlResource ;
+    cov:clauseNumber "fw-3" .
+
+xptr:evaluatesPointer a owl:ObjectProperty ;
+    rdfs:label "evaluates pointer"@en ;
+    skos:definition "Relates a pointer evaluation to the pointer that was applied."@en ;
+    rdfs:domain xptr:PointerEvaluation ;
+    rdfs:range xptr:Pointer ;
+    cov:clauseNumber "fw-3" .
+
+xptr:usesProcessor a owl:ObjectProperty ;
+    rdfs:label "uses processor"@en ;
+    skos:definition "Relates an application to an XPointer processor it uses."@en ;
+    rdfs:domain xptr:Application ;
+    rdfs:range xptr:XPointerProcessor ;
+    cov:clauseNumber "fw-1.2" .
+
+xptr:documentsScheme a owl:ObjectProperty ;
+    rdfs:label "documents scheme"@en ;
+    skos:definition "Relates an XPointer processor to an additional scheme whose specification the processor documents. The Framework itself is not an additional scheme."@en ;
+    rdfs:domain xptr:XPointerProcessor ;
+    rdfs:range xptr:Scheme ;
+    cov:clauseNumber "fw-2" .
+
+xptr:nameToken a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "name token"@en ;
+    skos:definition "The NCName token of a shorthand pointer or of element() scheme data."@en ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "fw-3.2" .
+
+xptr:localPart a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "local part"@en ;
+    skos:definition "The local part of a scheme name."@en ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "fw-3.3" .
+
+xptr:schemeNamespaceName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "scheme namespace name"@en ;
+    skos:definition "The namespace name of a qualified scheme name. An unqualified scheme name has none."@en ;
+    rdfs:domain xptr:SchemeName ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "fw-3.3" .
+
+xptr:prefix a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "prefix"@en ;
+    skos:definition "The namespace prefix of a namespace binding."@en ;
+    rdfs:domain xptr:NamespaceBinding ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "fw-3.4" .
+
+xptr:namespaceName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "namespace name"@en ;
+    skos:definition "The namespace name of a namespace binding."@en ;
+    rdfs:domain xptr:NamespaceBinding ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "fw-3.4" .

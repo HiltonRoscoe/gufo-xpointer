@@ -1,0 +1,59 @@
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xptr#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-XPointer spine"@en ;
+    rdfs:comment """
+        Phase 1 spine. gUFO and markup are imported. No other ontology is imported.
+        No domain class is declared here. The pointer module, the alignment module,
+        and the examples are separate files. They import this IRI and do not import
+        one another.
+
+        Edition test, before any domain axiom. The pin is three W3C Recommendations
+        of 25 March 2003: the XPointer Framework, the element() scheme, and the
+        xmlns() scheme. The xpointer() scheme is a 2002 work in progress. It is
+        not a Recommendation and it is not encoded.
+
+        XML Information Set. Cited edition "XML Information Set. World Wide Web
+        Consortium, 2001." The modeled ontology is XML Information Set (Second
+        Edition), 4 February 2004, at https://hiltonroscoe.com/ns/gufo/infoset#
+        (gufo-infoset 79df01ee3c2f90f9bda295dac64bb0a4145d7ff6). The strings differ.
+        T2. This spine does not import that ontology. A pointer addresses
+        information items and is not a subclass of them. The Second Edition adds
+        in-scope namespace information items that the 2001 citation's tabulated
+        properties do not use. Alignment is markup:alignsWith in ontology/alignment.ttl.
+        No infoset class is redeclared.
+
+        XML 1.0. Cited edition "Extensible Markup Language (XML) 1.0 (Second
+        Edition). World Wide Web Consortium, 2000." The modeled ontology is the
+        Fifth Edition, 26 November 2008, at https://hiltonroscoe.com/ns/gufo/xml#.
+        T2. Not imported. xml1:Element is not declared and is not a superclass.
+
+        Namespaces in XML. Cited edition "Namespaces in XML. World Wide Web
+        Consortium, 1999." The modeled ontology is Namespaces in XML 1.0 (Third
+        Edition, 8 December 2009) at https://hiltonroscoe.com/ns/gufo/xmlns#.
+        T2. Not imported. The namespace binding aligns with xmlns:PrefixBinding.
+        That class is not declared here.
+
+        XML Schema Part 1 (2001), RFC 2396, RFC 3023, RFC 2119, RFC 2732, RFC 2279,
+        and the undated Unicode Standard have no ontology of the cited edition.
+        T4. Citation only. No schema type, no URI class, and no media-type class.
+
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        xptr:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+        This module does not import the coverage vocabulary or the citation vocabulary.
+    """@en .
+
+xptr:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .

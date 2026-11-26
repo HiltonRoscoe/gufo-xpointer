@@ -1,0 +1,57 @@
+FILE references/REC-xptr-element-20030325.html
+SECTIONS
+xpointer-element-scheme		  XPointer element() Scheme
+w3c-recommendation-25-march-2003	xpointer-element-scheme	  W3C Recommendation 25 March 2003
+abstract	xpointer-element-scheme	  Abstract
+status-of-this-document	xpointer-element-scheme	  Status of this Document
+table-of-contents	xpointer-element-scheme	  Table of Contents
+appendix	table-of-contents	  Appendix
+1-introduction	xpointer-element-scheme	  1 Introduction
+dt-must	xpointer-element-scheme	  2 Conformance 
+3-language-and-processing	xpointer-element-scheme	  3 Language and Processing
+element-scheme-syntax	3-language-and-processing	  element() Scheme Syntax
+NT-ChildSequence	xpointer-element-scheme	  A Normative References
+PRODUCTIONS
+PROVISIONS
+FILE references/REC-xptr-framework-20030325.html
+SECTIONS
+xpointer-framework		  XPointer Framework
+w3c-recommendation-25-march-2003	xpointer-framework	  W3C Recommendation 25 March 2003
+abstract	xpointer-framework	  Abstract
+status-of-this-document	xpointer-framework	  Status of this Document
+notice-20111024	xpointer-framework	  Table of Contents
+appendix	notice-20111024	  Appendix
+1-introduction	xpointer-framework	  1 Introduction
+1-1-notation	1-introduction	  1.1 Notation
+dt-must	1-introduction	  1.2 Terminology
+dt-nsbinding	xpointer-framework	  2 Conformance
+3-language-and-processing	xpointer-framework	  3 Language and Processing
+3-1-syntax	3-language-and-processing	  3.1 Syntax
+xpointer-framework-syntax	3-1-syntax	  XPointer Framework Syntax
+NT-UnicodeChar	3-language-and-processing	  3.2 Shorthand Pointer
+term-xdi	3-language-and-processing	  3.3 Scheme-Based Pointer
+3-4-namespace-binding-context	3-language-and-processing	  3.4 Namespace Binding Context
+4-character-escaping	xpointer-framework	  4 Character Escaping
+4-1-escaping-contexts	4-character-escaping	  4.1 Escaping Contexts
+dt-iri	4-character-escaping	  4.2 Examples of Escaping
+a-references	xpointer-framework	  A References
+a-1-normative-references	a-references	  A.1 Normative References
+unicode	a-references	  A.2 Non-Normative References
+PRODUCTIONS
+PROVISIONS
+FILE references/REC-xptr-xmlns-20030325.html
+SECTIONS
+xpointer-xmlns-scheme		  XPointer xmlns() Scheme
+w3c-recommendation-25-march-2003	xpointer-xmlns-scheme	  W3C Recommendation 25 March 2003
+abstract	xpointer-xmlns-scheme	  Abstract
+status-of-this-document	xpointer-xmlns-scheme	  Status of this Document
+table-of-contents	xpointer-xmlns-scheme	  Table of Contents
+appendices	table-of-contents	  Appendices
+1-introduction	xpointer-xmlns-scheme	  1 Introduction
+dt-must	xpointer-xmlns-scheme	  2 Conformance 
+3-language-and-processing	xpointer-xmlns-scheme	  3 Language and Processing
+xmlns-scheme-syntax	3-language-and-processing	  xmlns() Scheme Syntax
+NT-EscapedNamespaceName	xpointer-xmlns-scheme	  A Normative References
+XML-Names	xpointer-xmlns-scheme	  B Non-Normative References (Non-Normative)
+PRODUCTIONS
+PROVISIONS
