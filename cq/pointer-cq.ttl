@@ -1,4 +1,4 @@
-@prefix xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#> .
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
 @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
@@ -8,254 +8,254 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
-<https://hiltonroscoe.com/ns/gufo/xpointer#pointer-cq> a owl:Ontology ;
+<https://hiltonroscoe.com/ns/gufo/xptr#pointer-cq> a owl:Ontology ;
     dc:title "XPointer competency questions"@en ;
     rdfs:comment "Positive entailments for the sample pointer, alignment questions, and negatives that are disjointness or inconsistency probes. No question expects a count of 0."@en .
 
-xpointer:cq-shorthand-addresses-element a cq:Question ;
+xptr:cq-shorthand-addresses-element a cq:Question ;
     cq:id "shorthand-addresses-element" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
-        PREFIX xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
         ASK {
-            xpointer:sampleShorthand a xpointer:ShorthandPointer ;
-                xpointer:addresses ?address .
-            ?address a xpointer:ElementAddress .
+            xptr:sampleShorthand a xptr:ShorthandPointer ;
+                xptr:addresses ?address .
+            ?address a xptr:ElementAddress .
         }
         """ .
 
-xpointer:cq-element-part-addresses-element a cq:Question ;
+xptr:cq-element-part-addresses-element a cq:Question ;
     cq:id "element-part-addresses-element" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
-        PREFIX xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
         ASK {
-            xpointer:sampleElementPart a xpointer:ElementPointerPart ;
-                xpointer:hasScheme xpointer:elementScheme ;
-                xpointer:addresses ?address .
-            ?address a xpointer:ElementAddress .
+            xptr:sampleElementPart a xptr:ElementPointerPart ;
+                xptr:hasScheme xptr:elementScheme ;
+                xptr:addresses ?address .
+            ?address a xptr:ElementAddress .
         }
         """ .
 
-xpointer:cq-xmlns-contributes-binding a cq:Question ;
+xptr:cq-xmlns-contributes-binding a cq:Question ;
     cq:id "xmlns-contributes-binding" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
-        PREFIX xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
         ASK {
-            xpointer:sampleXmlnsPart a xpointer:XmlnsPointerPart ;
-                xpointer:contributesBinding ?binding .
-            ?binding a xpointer:NamespaceBinding ;
-                xpointer:prefix "abc" .
+            xptr:sampleXmlnsPart a xptr:XmlnsPointerPart ;
+                xptr:contributesBinding ?binding .
+            ?binding a xptr:NamespaceBinding ;
+                xptr:prefix "abc" .
         }
         """ .
 
-xpointer:cq-element-address-aligns a cq:Question ;
+xptr:cq-element-address-aligns a cq:Question ;
     cq:id "element-address-aligns-with-element-item" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
-        PREFIX xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
         PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
-        ASK { xpointer:ElementAddress markup:alignsWith infoset:ElementInformationItem }
+        ASK { xptr:ElementAddress markup:alignsWith infoset:ElementInformationItem }
         """ .
 
-xpointer:cq-subresource-aligns a cq:Question ;
+xptr:cq-subresource-aligns a cq:Question ;
     cq:id "subresource-aligns-with-information-item" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
-        PREFIX xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
         PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
-        ASK { xpointer:Subresource markup:alignsWith infoset:InformationItem }
+        ASK { xptr:Subresource markup:alignsWith infoset:InformationItem }
         """ .
 
-xpointer:cq-binding-aligns a cq:Question ;
+xptr:cq-binding-aligns a cq:Question ;
     cq:id "binding-aligns-with-namespace-item" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
-        PREFIX xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
         PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
-        ASK { xpointer:NamespaceBinding markup:alignsWith infoset:NamespaceInformationItem }
+        ASK { xptr:NamespaceBinding markup:alignsWith infoset:NamespaceInformationItem }
         """ .
 
-xpointer:cq-document-aligns a cq:Question ;
+xptr:cq-document-aligns a cq:Question ;
     cq:id "document-resource-aligns-with-xml-document" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
-        PREFIX xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
         PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
-        ASK { xpointer:XmlDocumentResource markup:alignsWith xml1:Document }
+        ASK { xptr:XmlDocumentResource markup:alignsWith xml1:Document }
         """ .
 
-xpointer:cq-evaluation-is-event a cq:Question ;
+xptr:cq-evaluation-is-event a cq:Question ;
     cq:id "evaluation-is-event" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
-        PREFIX xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
         PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
         PREFIX gufo: <http://purl.org/nemo/gufo#>
-        ASK { xpointer:PointerEvaluation rdfs:subClassOf gufo:Event }
+        ASK { xptr:PointerEvaluation rdfs:subClassOf gufo:Event }
         """ .
 
-xpointer:cq-processor-participated a cq:Question ;
+xptr:cq-processor-participated a cq:Question ;
     cq:id "processor-participated" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
-        PREFIX xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
         PREFIX gufo: <http://purl.org/nemo/gufo#>
         ASK {
-            xpointer:sampleProcessor a xpointer:XPointerProcessor ;
-                gufo:participatedIn xpointer:sampleEvaluation .
-            xpointer:sampleEvaluation xpointer:appliedTo xpointer:sampleDocument .
+            xptr:sampleProcessor a xptr:XPointerProcessor ;
+                gufo:participatedIn xptr:sampleEvaluation .
+            xptr:sampleEvaluation xptr:appliedTo xptr:sampleDocument .
         }
         """ .
 
-xpointer:cq-framework-defines-language a cq:Question ;
+xptr:cq-framework-defines-language a cq:Question ;
     cq:id "framework-defines-language" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
-        PREFIX xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
         ASK {
-            xpointer:frameworkRecommendation a markup:Recommendation ;
-                markup:defines xpointer:xPointerLanguage .
-            xpointer:xPointerLanguage a xpointer:XPointerLanguage .
+            xptr:frameworkRecommendation a markup:Recommendation ;
+                markup:defines xptr:xPointerLanguage .
+            xptr:xPointerLanguage a xptr:XPointerLanguage .
         }
         """ .
 
-xpointer:cq-element-recommendation-defines-language a cq:Question ;
+xptr:cq-element-recommendation-defines-language a cq:Question ;
     cq:id "element-recommendation-defines-language" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
-        PREFIX xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
         ASK {
-            xpointer:elementRecommendation markup:defines xpointer:xPointerLanguage .
+            xptr:elementRecommendation markup:defines xptr:xPointerLanguage .
         }
         """ .
 
-xpointer:cq-xmlns-recommendation-defines-language a cq:Question ;
+xptr:cq-xmlns-recommendation-defines-language a cq:Question ;
     cq:id "xmlns-recommendation-defines-language" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
-        PREFIX xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
         PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
         ASK {
-            xpointer:xmlnsRecommendation markup:defines xpointer:xPointerLanguage .
+            xptr:xmlnsRecommendation markup:defines xptr:xPointerLanguage .
         }
         """ .
 
-xpointer:cq-element-scheme-unqualified a cq:Question ;
+xptr:cq-element-scheme-unqualified a cq:Question ;
     cq:id "element-scheme-unqualified-name" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
-        PREFIX xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
         ASK {
-            xpointer:elementScheme a xpointer:ElementScheme ;
-                xpointer:localPart "element" ;
-                xpointer:hasSchemeName ?name .
-            ?name a xpointer:UnqualifiedSchemeName .
+            xptr:elementScheme a xptr:ElementScheme ;
+                xptr:localPart "element" ;
+                xptr:hasSchemeName ?name .
+            ?name a xptr:UnqualifiedSchemeName .
         }
         """ .
 
-xpointer:cq-initial-xml-binding a cq:Question ;
+xptr:cq-initial-xml-binding a cq:Question ;
     cq:id "initial-xml-binding" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
     cq:expectedCount 1 ;
     cq:sparql """
-        PREFIX xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#>
+        PREFIX xptr: <https://hiltonroscoe.com/ns/gufo/xptr#>
         ASK {
-            xpointer:initialContext xpointer:hasBinding ?binding .
-            ?binding xpointer:prefix "xml" ;
-                xpointer:namespaceName "http://www.w3.org/XML/1998/namespace" .
+            xptr:initialContext xptr:hasBinding ?binding .
+            ?binding xptr:prefix "xml" ;
+                xptr:namespaceName "http://www.w3.org/XML/1998/namespace" .
         }
         """ .
 
-xpointer:cq-shorthand-not-scheme-based a cq:Question ;
+xptr:cq-shorthand-not-scheme-based a cq:Question ;
     cq:id "shorthand-disjoint-scheme-based" ;
     cq:polarity "negative" ;
     cq:form "disjoint" ;
-    cq:left xpointer:ShorthandPointer ;
-    cq:right xpointer:SchemeBasedPointer .
+    cq:left xptr:ShorthandPointer ;
+    cq:right xptr:SchemeBasedPointer .
 
-xpointer:cq-pointer-not-subresource a cq:Question ;
+xptr:cq-pointer-not-subresource a cq:Question ;
     cq:id "pointer-disjoint-subresource" ;
     cq:polarity "negative" ;
     cq:form "disjoint" ;
-    cq:left xpointer:Pointer ;
-    cq:right xpointer:Subresource .
+    cq:left xptr:Pointer ;
+    cq:right xptr:Subresource .
 
-xpointer:cq-schemes-disjoint a cq:Question ;
+xptr:cq-schemes-disjoint a cq:Question ;
     cq:id "element-scheme-disjoint-xmlns-scheme" ;
     cq:polarity "negative" ;
     cq:form "disjoint" ;
-    cq:left xpointer:ElementScheme ;
-    cq:right xpointer:XmlnsScheme .
+    cq:left xptr:ElementScheme ;
+    cq:right xptr:XmlnsScheme .
 
-xpointer:cq-errors-disjoint a cq:Question ;
+xptr:cq-errors-disjoint a cq:Question ;
     cq:id "syntax-error-disjoint-identification-failure" ;
     cq:polarity "negative" ;
     cq:form "disjoint" ;
-    cq:left xpointer:SyntaxError ;
-    cq:right xpointer:IdentificationFailure .
+    cq:left xptr:SyntaxError ;
+    cq:right xptr:IdentificationFailure .
 
-xpointer:cq-resources-disjoint a cq:Question ;
+xptr:cq-resources-disjoint a cq:Question ;
     cq:id "document-disjoint-external-entity" ;
     cq:polarity "negative" ;
     cq:form "disjoint" ;
-    cq:left xpointer:XmlDocumentResource ;
-    cq:right xpointer:ExternalParsedEntity .
+    cq:left xptr:XmlDocumentResource ;
+    cq:right xptr:ExternalParsedEntity .
 
-xpointer:cq-xmlns-cannot-address a cq:Question ;
+xptr:cq-xmlns-cannot-address a cq:Question ;
     cq:id "xmlns-part-cannot-address" ;
     cq:polarity "negative" ;
     cq:form "inconsistency" ;
     cq:probe """
-        @prefix xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#> .
+        @prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
         @prefix owl: <http://www.w3.org/2002/07/owl#> .
-        xpointer:addresses a owl:ObjectProperty .
-        xpointer:XmlnsPointerPart a owl:Class .
-        xpointer:Subresource a owl:Class .
-        xpointer:forbiddenAddress a xpointer:XmlnsPointerPart ;
-            xpointer:addresses xpointer:forbiddenSubresource .
-        xpointer:forbiddenSubresource a xpointer:Subresource .
+        xptr:addresses a owl:ObjectProperty .
+        xptr:XmlnsPointerPart a owl:Class .
+        xptr:Subresource a owl:Class .
+        xptr:forbiddenAddress a xptr:XmlnsPointerPart ;
+            xptr:addresses xptr:forbiddenSubresource .
+        xptr:forbiddenSubresource a xptr:Subresource .
         """ .
 
-xpointer:cq-not-both-pointer-forms a cq:Question ;
+xptr:cq-not-both-pointer-forms a cq:Question ;
     cq:id "not-both-pointer-forms" ;
     cq:polarity "negative" ;
     cq:form "inconsistency" ;
     cq:probe """
-        @prefix xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#> .
-        xpointer:forbiddenBothForms a xpointer:ShorthandPointer , xpointer:SchemeBasedPointer .
+        @prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
+        xptr:forbiddenBothForms a xptr:ShorthandPointer , xptr:SchemeBasedPointer .
         """ .

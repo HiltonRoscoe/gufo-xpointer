@@ -1,15 +1,15 @@
-@prefix xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#> .
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
 @prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
 @prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
-<https://hiltonroscoe.com/ns/gufo/xpointer#citations-cq> a owl:Ontology ;
+<https://hiltonroscoe.com/ns/gufo/xptr#citations-cq> a owl:Ontology ;
     dc:title "XPointer citation questions"@en ;
     rdfs:comment "The cited edition and the modeled edition are different strings. These questions do not expect a count of 0."@en .
 
-xpointer:cq-infoset-editions-differ a cq:Question ;
+xptr:cq-infoset-editions-differ a cq:Question ;
     cq:id "infoset-editions-differ" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
@@ -24,7 +24,7 @@ xpointer:cq-infoset-editions-differ a cq:Question ;
         }
         """ .
 
-xpointer:cq-xml-editions-differ a cq:Question ;
+xptr:cq-xml-editions-differ a cq:Question ;
     cq:id "xml-editions-differ" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
@@ -39,7 +39,7 @@ xpointer:cq-xml-editions-differ a cq:Question ;
         }
         """ .
 
-xpointer:cq-namespaces-editions-differ a cq:Question ;
+xptr:cq-namespaces-editions-differ a cq:Question ;
     cq:id "namespaces-editions-differ" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;

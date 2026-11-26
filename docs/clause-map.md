@@ -1,6 +1,6 @@
 # XPointer clause map
 
-Pin: XPointer Framework, XPointer element() Scheme, and XPointer xmlns() Scheme, W3C Recommendations, 25 March 2003. One ontology. Namespace `https://hiltonroscoe.com/ns/gufo/xpointer#`, prefix `xpointer`.
+Pin: XPointer Framework, XPointer element() Scheme, and XPointer xmlns() Scheme, W3C Recommendations, 25 March 2003. One ontology. Namespace `https://hiltonroscoe.com/ns/gufo/xptr#`, prefix `xptr`.
 
 The xpointer() scheme (World Wide Web Consortium, 2002, work in progress) is not a Recommendation and is not a class.
 

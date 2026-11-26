@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class PointerGateTest {
 
-    private static final String NS = "https://hiltonroscoe.com/ns/gufo/xpointer#";
+    private static final String NS = "https://hiltonroscoe.com/ns/gufo/xptr#";
     private static final String MARKUP = "https://hiltonroscoe.com/ns/gufo/markup#";
     private static final Path ROOT = Path.of(System.getProperty("project.root", ".")).toAbsolutePath();
 
@@ -60,7 +60,7 @@ class PointerGateTest {
                     "infoset:NamespaceInformationItem a owl:Class",
                     "<https://hiltonroscoe.com/ns/gufo/infoset#InformationItem> a owl:Class",
                     "<https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem> a owl:Class",
-                    "xpointer:XpointerScheme a owl:Class")) {
+                    "xptr:XpointerScheme a owl:Class")) {
                 assertFalse(text.contains(banned), file + " " + banned);
             }
         }

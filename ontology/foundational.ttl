@@ -1,10 +1,10 @@
-@prefix xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#> .
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
 @prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
-<https://hiltonroscoe.com/ns/gufo/xpointer#> a owl:Ontology ;
+<https://hiltonroscoe.com/ns/gufo/xptr#> a owl:Ontology ;
     owl:imports <http://purl.org/nemo/gufo#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
     dc:title "gUFO-XPointer spine"@en ;
     rdfs:comment """
@@ -44,12 +44,12 @@
 
         Publication, formal language, constraint, violation, amends, and alignsWith
         stay in https://hiltonroscoe.com/ns/gufo/markup#.
-        xpointer:specQuote is declared for local fidelity checks and must stay unused.
+        xptr:specQuote is declared for local fidelity checks and must stay unused.
         Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
         This module does not import the coverage vocabulary or the citation vocabulary.
     """@en .
 
-xpointer:specQuote a owl:AnnotationProperty ;
+xptr:specQuote a owl:AnnotationProperty ;
     rdfs:label "specification quotation"@en ;
     rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
 

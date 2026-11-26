@@ -1,6 +1,6 @@
 # gUFO-XPointer
 
-A gUFO specification ontology. Namespace `https://hiltonroscoe.com/ns/gufo/xpointer#`. Turtle prefix `xpointer`.
+A gUFO specification ontology. Namespace `https://hiltonroscoe.com/ns/gufo/xptr#`. Turtle prefix `xptr`.
 
 The gate is `com.hiltonroscoe.gufo:gufo-harness`. This repository does not vendor gUFO or the gUFO shapes. `Bundled.gufoOntology()` and `Bundled.gufoShapes()` supply them. Manifest and registry terms are `https://hiltonroscoe.com/ns/gufo/coverage#`, prefix `cov`, from `com.hiltonroscoe.gufo:gufo-coverage`. Clause and coverage individuals stay in this namespace. The spine declares `cov:clauseNumber` and does not import the vocabulary.
 
@@ -22,7 +22,7 @@ The gate re-extracts each `.html`, `.htm`, `.xhtml`, `.xml`, and `.txt` file und
 
 The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, the gUFO use-rules audit, the competency catalog, and a coverage entry for every leaf. `cq/foundational-cq.ttl` is the spine question list. `cq/pointer-cq.ttl` is the language. `cq/citations-cq.ttl` records the edition gaps. A negative is an inconsistency probe or an asserted `owl:disjointWith`. A phase passes only when all of them pass. The sibling checkout `../gufo-markup` supplies the markup import. `../gufo-citation` supplies the citation vocabulary for the citation record only.
 
-Definitions in the Turtle are original wording. `xpointer:specQuote` is declared and unused.
+Definitions in the Turtle are original wording. `xptr:specQuote` is declared and unused.
 
 When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling error. Stop when the specification text does not force the reading.
 
@@ -45,4 +45,4 @@ skills/ontology-inconsistency-triage/
 ci/gate.ps1
 ```
 
-Scaffolded from gufo-spec-archetype `3f6325ee09f5019aab52a29f24d89942ff9286a9` with prefix `xpointer` and namespace `https://hiltonroscoe.com/ns/gufo/xpointer#`. `gufo-harness` is `5dcc208cdd1a5a9a20d4139408342d7806c3acdc`.
+Scaffolded from gufo-spec-archetype `3f6325ee09f5019aab52a29f24d89942ff9286a9` with prefix `xptr` and namespace `https://hiltonroscoe.com/ns/gufo/xptr#`. `gufo-harness` is `5dcc208cdd1a5a9a20d4139408342d7806c3acdc`.

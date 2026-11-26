@@ -1,124 +1,124 @@
-@prefix xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#> .
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
 @prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
-<https://hiltonroscoe.com/ns/gufo/xpointer#coverage> a owl:Ontology ;
+<https://hiltonroscoe.com/ns/gufo/xptr#coverage> a owl:Ontology ;
     dc:title "XPointer clause coverage"@en ;
     rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology. Domain leaves are phase P2."@en .
 
-xpointer:Coverage-fw-1 a cov:ClauseCoverage ;
+xptr:Coverage-fw-1 a cov:ClauseCoverage ;
     cov:clauseNumber "fw-1" ;
     cov:status "encoded" ;
-    cov:addressedBy xpointer:XPointerLanguage .
+    cov:addressedBy xptr:XPointerLanguage .
 
-xpointer:Coverage-fw-1-1 a cov:ClauseCoverage ;
+xptr:Coverage-fw-1-1 a cov:ClauseCoverage ;
     cov:clauseNumber "fw-1.1" ;
     cov:status "recorded" ;
     cov:nonAxiomatizationRationale "Section 1.1 points the lowercase requirement words at RFC 2119 and the grammar notation at the XML recommendation. Those publications are citations. The words are not a class." .
 
-xpointer:Coverage-fw-1-2 a cov:ClauseCoverage ;
+xptr:Coverage-fw-1-2 a cov:ClauseCoverage ;
     cov:clauseNumber "fw-1.2" ;
     cov:status "encoded" ;
-    cov:addressedBy xpointer:Pointer , xpointer:PointerPart , xpointer:Scheme , xpointer:XPointerProcessor , xpointer:Application , xpointer:PointerError , xpointer:NamespaceBindingContext , xpointer:Subresource .
+    cov:addressedBy xptr:Pointer , xptr:PointerPart , xptr:Scheme , xptr:XPointerProcessor , xptr:Application , xptr:PointerError , xptr:NamespaceBindingContext , xptr:Subresource .
 
-xpointer:Coverage-fw-2 a cov:ClauseCoverage ;
+xptr:Coverage-fw-2 a cov:ClauseCoverage ;
     cov:clauseNumber "fw-2" ;
     cov:status "encoded" ;
-    cov:addressedBy xpointer:FrameworkConformance , xpointer:XmlDocumentResource , xpointer:ExternalParsedEntity , xpointer:SchemaDeterminedIdentifier .
+    cov:addressedBy xptr:FrameworkConformance , xptr:XmlDocumentResource , xptr:ExternalParsedEntity , xptr:SchemaDeterminedIdentifier .
 
-xpointer:Coverage-fw-3 a cov:ClauseCoverage ;
+xptr:Coverage-fw-3 a cov:ClauseCoverage ;
     cov:clauseNumber "fw-3" ;
     cov:status "encoded" ;
-    cov:addressedBy xpointer:PointerEvaluation , xpointer:XmlResource .
+    cov:addressedBy xptr:PointerEvaluation , xptr:XmlResource .
 
-xpointer:Coverage-fw-3-1 a cov:ClauseCoverage ;
+xptr:Coverage-fw-3-1 a cov:ClauseCoverage ;
     cov:clauseNumber "fw-3.1" ;
     cov:status "encoded" ;
-    cov:addressedBy xpointer:ShorthandPointer , xpointer:SchemeBasedPointer , xpointer:PointerPart , xpointer:SchemeName , xpointer:SchemeData , xpointer:SyntaxError .
+    cov:addressedBy xptr:ShorthandPointer , xptr:SchemeBasedPointer , xptr:PointerPart , xptr:SchemeName , xptr:SchemeData , xptr:SyntaxError .
 
-xpointer:Coverage-fw-3-2 a cov:ClauseCoverage ;
+xptr:Coverage-fw-3-2 a cov:ClauseCoverage ;
     cov:clauseNumber "fw-3.2" ;
     cov:status "encoded" ;
-    cov:addressedBy xpointer:ShorthandPointer , xpointer:ElementAddress , xpointer:Identifier , xpointer:SchemaDeterminedIdentifier , xpointer:DtdDeterminedIdentifier , xpointer:ExternallyDeterminedIdentifier , xpointer:IdentificationFailure .
+    cov:addressedBy xptr:ShorthandPointer , xptr:ElementAddress , xptr:Identifier , xptr:SchemaDeterminedIdentifier , xptr:DtdDeterminedIdentifier , xptr:ExternallyDeterminedIdentifier , xptr:IdentificationFailure .
 
-xpointer:Coverage-fw-3-3 a cov:ClauseCoverage ;
+xptr:Coverage-fw-3-3 a cov:ClauseCoverage ;
     cov:clauseNumber "fw-3.3" ;
     cov:status "encoded" ;
-    cov:addressedBy xpointer:SchemeBasedPointer , xpointer:Scheme , xpointer:UnqualifiedSchemeName , xpointer:IdentificationFailure .
+    cov:addressedBy xptr:SchemeBasedPointer , xptr:Scheme , xptr:UnqualifiedSchemeName , xptr:IdentificationFailure .
 
-xpointer:Coverage-fw-3-4 a cov:ClauseCoverage ;
+xptr:Coverage-fw-3-4 a cov:ClauseCoverage ;
     cov:clauseNumber "fw-3.4" ;
     cov:status "encoded" ;
-    cov:addressedBy xpointer:NamespaceBindingContext , xpointer:NamespaceBinding .
+    cov:addressedBy xptr:NamespaceBindingContext , xptr:NamespaceBinding .
 
-xpointer:Coverage-fw-4 a cov:ClauseCoverage ;
+xptr:Coverage-fw-4 a cov:ClauseCoverage ;
     cov:clauseNumber "fw-4" ;
     cov:status "recorded" ;
     cov:nonAxiomatizationRationale "The character repertoire is the Unicode Standard. The bibliographic entry names no edition and no date, so there is no edition match, and the character-code chart is not a class." .
 
-xpointer:Coverage-fw-4-1 a cov:ClauseCoverage ;
+xptr:Coverage-fw-4-1 a cov:ClauseCoverage ;
     cov:clauseNumber "fw-4.1" ;
     cov:status "recorded" ;
     cov:nonAxiomatizationRationale "The four escaping contexts are character procedures: circumflex escaping, UTF-8 percent-encoding for IRIs, UTF-8 percent-encoding for URIs, and XML character escaping. OWL 2 DL does not state those byte mappings. RFC 2396, RFC 2279, RFC 2732, and the undated IRI draft are citations. This ontology does not declare a URI class." .
 
-xpointer:Coverage-fw-4-2 a cov:ClauseCoverage ;
+xptr:Coverage-fw-4-2 a cov:ClauseCoverage ;
     cov:clauseNumber "fw-4.2" ;
     cov:status "recorded" ;
     cov:nonAxiomatizationRationale "The examples illustrate the escaping contexts. They use the xpointer() scheme, a 2002 work in progress that is not a Recommendation and is not a class in this ontology." .
 
-xpointer:Coverage-fw-A-1 a cov:ClauseCoverage ;
+xptr:Coverage-fw-A-1 a cov:ClauseCoverage ;
     cov:clauseNumber "fw-A.1" ;
     cov:status "recorded" ;
     cov:nonAxiomatizationRationale "The appendix names the publications recorded as individuals in ontology/citations.ttl. It adds no construct of these recommendations." .
 
-xpointer:Coverage-fw-A-2 a cov:ClauseCoverage ;
+xptr:Coverage-fw-A-2 a cov:ClauseCoverage ;
     cov:clauseNumber "fw-A.2" ;
     cov:status "recorded" ;
     cov:nonAxiomatizationRationale "Non-normative. The xpointer() scheme is a 2002 work in progress and is not encoded. The other entries are citations, including HTML 4.01, the IRI draft, RDF/XML, SOAP 1.2, XInclude 1.0, and XLink 2001." .
 
-xpointer:Coverage-el-1 a cov:ClauseCoverage ;
+xptr:Coverage-el-1 a cov:ClauseCoverage ;
     cov:clauseNumber "el-1" ;
     cov:status "encoded" ;
-    cov:addressedBy xpointer:ElementScheme .
+    cov:addressedBy xptr:ElementScheme .
 
-xpointer:Coverage-el-2 a cov:ClauseCoverage ;
+xptr:Coverage-el-2 a cov:ClauseCoverage ;
     cov:clauseNumber "el-2" ;
     cov:status "encoded" ;
-    cov:addressedBy xpointer:ElementSchemeConformance .
+    cov:addressedBy xptr:ElementSchemeConformance .
 
-xpointer:Coverage-el-3 a cov:ClauseCoverage ;
+xptr:Coverage-el-3 a cov:ClauseCoverage ;
     cov:clauseNumber "el-3" ;
     cov:status "encoded" ;
-    cov:addressedBy xpointer:ElementSchemeData , xpointer:ChildSequence , xpointer:ElementPointerPart , xpointer:ElementAddress .
+    cov:addressedBy xptr:ElementSchemeData , xptr:ChildSequence , xptr:ElementPointerPart , xptr:ElementAddress .
 
-xpointer:Coverage-el-A a cov:ClauseCoverage ;
+xptr:Coverage-el-A a cov:ClauseCoverage ;
     cov:clauseNumber "el-A" ;
     cov:status "recorded" ;
     cov:nonAxiomatizationRationale "The appendix names publications already recorded as citations, including the Framework dated 2002 in that appendix. The pinned Framework is the Recommendation of 25 March 2003. The appendix adds no construct." .
 
-xpointer:Coverage-ns-1 a cov:ClauseCoverage ;
+xptr:Coverage-ns-1 a cov:ClauseCoverage ;
     cov:clauseNumber "ns-1" ;
     cov:status "encoded" ;
-    cov:addressedBy xpointer:XmlnsScheme .
+    cov:addressedBy xptr:XmlnsScheme .
 
-xpointer:Coverage-ns-2 a cov:ClauseCoverage ;
+xptr:Coverage-ns-2 a cov:ClauseCoverage ;
     cov:clauseNumber "ns-2" ;
     cov:status "encoded" ;
-    cov:addressedBy xpointer:XmlnsSchemeConformance .
+    cov:addressedBy xptr:XmlnsSchemeConformance .
 
-xpointer:Coverage-ns-3 a cov:ClauseCoverage ;
+xptr:Coverage-ns-3 a cov:ClauseCoverage ;
     cov:clauseNumber "ns-3" ;
     cov:status "encoded" ;
-    cov:addressedBy xpointer:XmlnsPointerPart , xpointer:XmlnsSchemeData , xpointer:contributesBinding .
+    cov:addressedBy xptr:XmlnsPointerPart , xptr:XmlnsSchemeData , xptr:contributesBinding .
 
-xpointer:Coverage-ns-A a cov:ClauseCoverage ;
+xptr:Coverage-ns-A a cov:ClauseCoverage ;
     cov:clauseNumber "ns-A" ;
     cov:status "recorded" ;
     cov:nonAxiomatizationRationale "The appendix names publications already recorded as citations, including the Framework dated 2002 in that appendix. The pinned Framework is the Recommendation of 25 March 2003. The appendix adds no construct." .
 
-xpointer:Coverage-ns-B a cov:ClauseCoverage ;
+xptr:Coverage-ns-B a cov:ClauseCoverage ;
     cov:clauseNumber "ns-B" ;
     cov:status "recorded" ;
     cov:nonAxiomatizationRationale "Non-normative. The only entry is the xpointer() scheme, which is a 2002 work in progress and is not a class in this ontology." .

@@ -1,4 +1,4 @@
-@prefix xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#> .
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
 @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
@@ -12,8 +12,8 @@
 # The 2001 citation does not include the Second Edition's in-scope namespace items,
 # so the namespace binding is aligned and not subclassed.
 
-<https://hiltonroscoe.com/ns/gufo/xpointer#alignment> a owl:Ontology ;
-    owl:imports <https://hiltonroscoe.com/ns/gufo/xpointer#> ;
+<https://hiltonroscoe.com/ns/gufo/xptr#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xptr#> ;
     dc:title "XPointer alignment"@en ;
     rdfs:comment """
         Same idea, different edition, so markup:alignsWith and not rdfs:subClassOf.
@@ -24,10 +24,10 @@
         An external parsed entity is not aligned with the XML document.
     """@en .
 
-xpointer:Subresource markup:alignsWith infoset:InformationItem .
+xptr:Subresource markup:alignsWith infoset:InformationItem .
 
-xpointer:ElementAddress markup:alignsWith infoset:ElementInformationItem .
+xptr:ElementAddress markup:alignsWith infoset:ElementInformationItem .
 
-xpointer:NamespaceBinding markup:alignsWith infoset:NamespaceInformationItem .
+xptr:NamespaceBinding markup:alignsWith infoset:NamespaceInformationItem .
 
-xpointer:XmlDocumentResource markup:alignsWith xml1:Document .
+xptr:XmlDocumentResource markup:alignsWith xml1:Document .

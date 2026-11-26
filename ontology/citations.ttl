@@ -1,4 +1,4 @@
-@prefix xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#> .
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
 @prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -9,7 +9,7 @@
 # This module does not import infoset, XML, Namespaces, or the XPointer spine.
 # It declares no domain class.
 
-<https://hiltonroscoe.com/ns/gufo/xpointer#citations> a owl:Ontology ;
+<https://hiltonroscoe.com/ns/gufo/xptr#citations> a owl:Ontology ;
     owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> , <https://hiltonroscoe.com/ns/gufo/markup#> ;
     dc:title "XPointer citation record"@en ;
     rdfs:comment """
@@ -20,7 +20,7 @@
         The xpointer() scheme is recorded here and is not a class.
     """@en .
 
-xpointer:citedInfoset a markup:ReferencedPublication ;
+xptr:citedInfoset a markup:ReferencedPublication ;
     rdfs:label "XML Information Set as cited by XPointer"@en ;
     cit:citedEdition "XML Information Set. World Wide Web Consortium, 2001." ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> ;
@@ -28,7 +28,7 @@ xpointer:citedInfoset a markup:ReferencedPublication ;
 
 <https://hiltonroscoe.com/ns/gufo/infoset#> cit:modeledEdition "XML Information Set (Second Edition), 4 February 2004" .
 
-xpointer:citedXml a markup:ReferencedPublication ;
+xptr:citedXml a markup:ReferencedPublication ;
     rdfs:label "XML 1.0 as cited by XPointer"@en ;
     cit:citedEdition "Extensible Markup Language (XML) 1.0 (Second Edition). World Wide Web Consortium, 2000." ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
@@ -36,7 +36,7 @@ xpointer:citedXml a markup:ReferencedPublication ;
 
 <https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 (Fifth Edition, 26 November 2008)" .
 
-xpointer:citedNamespaces a markup:ReferencedPublication ;
+xptr:citedNamespaces a markup:ReferencedPublication ;
     rdfs:label "Namespaces in XML as cited by XPointer"@en ;
     cit:citedEdition "Namespaces in XML. World Wide Web Consortium, 1999." ;
     cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
@@ -44,80 +44,80 @@ xpointer:citedNamespaces a markup:ReferencedPublication ;
 
 <https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 (Third Edition, 8 December 2009)" .
 
-xpointer:citedXmlSchema a markup:ReferencedPublication ;
+xptr:citedXmlSchema a markup:ReferencedPublication ;
     rdfs:label "XML Schema Part 1"@en ;
     cit:citedEdition "XML Schema Part 1. World Wide Web Consortium, 2001." ;
     rdfs:comment "No ontology of this edition. The schema-determined identifier names the ID walk and does not redeclare schema properties. No modeledBy."@en .
 
-xpointer:citedRfc2119 a markup:ReferencedPublication ;
+xptr:citedRfc2119 a markup:ReferencedPublication ;
     rdfs:label "RFC 2119"@en ;
     cit:citedEdition "RFC 2119: Key words for use in RFCs to Indicate Requirement Levels. Internet Engineering Task Force, 1997." .
 
-xpointer:citedRfc2396 a markup:ReferencedPublication ;
+xptr:citedRfc2396 a markup:ReferencedPublication ;
     rdfs:label "RFC 2396"@en ;
     cit:citedEdition "RFC 2396: Uniform Resource Identifiers. Internet Engineering Task Force, 1995." ;
     rdfs:comment "The recommendations cite RFC 2396, not RFC 3986. No URI class is declared. No modeledBy."@en .
 
-xpointer:citedRfc2732 a markup:ReferencedPublication ;
+xptr:citedRfc2732 a markup:ReferencedPublication ;
     rdfs:label "RFC 2732"@en ;
     cit:citedEdition "RFC 2732: Format for Literal IPv6 Addresses in URL's. Internet Engineering Task Force, 1999." .
 
-xpointer:citedRfc2279 a markup:ReferencedPublication ;
+xptr:citedRfc2279 a markup:ReferencedPublication ;
     rdfs:label "RFC 2279"@en ;
     cit:citedEdition "RFC 2279: UTF-8, a transformation format of ISO 10646. Internet Engineering Task Force, 1998." ;
     rdfs:comment "Escaping uses this UTF-8. The byte mapping is not an OWL function. No modeledBy."@en .
 
-xpointer:citedRfc3023 a markup:ReferencedPublication ;
+xptr:citedRfc3023 a markup:ReferencedPublication ;
     rdfs:label "RFC 3023"@en ;
     cit:citedEdition "RFC 3023: XML Media Types. Internet Engineering Task Force, 2001." ;
     rdfs:comment "text/xml, application/xml, text/xml-external-parsed-entity, and application/xml-external-parsed-entity. No media-type class."@en .
 
-xpointer:citedUnicode a markup:ReferencedPublication ;
+xptr:citedUnicode a markup:ReferencedPublication ;
     rdfs:label "The Unicode Standard"@en ;
     cit:citedEdition "The Unicode Standard. The bibliographic entry names no edition and no date." ;
     rdfs:comment "No edition match. The character repertoire is not axiomatized."@en .
 
-xpointer:citedFrameworkYear a markup:ReferencedPublication ;
+xptr:citedFrameworkYear a markup:ReferencedPublication ;
     rdfs:label "XPointer Framework as dated by the scheme recommendations"@en ;
     cit:citedEdition "XPointer Framework. World Wide Web Consortium, 2002." ;
     rdfs:comment "element() and xmlns() print this year. The pinned Framework document is the Recommendation of 25 March 2003, which this ontology models. The 2002 string is not a second edition and has no modeledBy, so it is not an import of this ontology."@en .
 
-xpointer:citedXpointerScheme a markup:ReferencedPublication ;
+xptr:citedXpointerScheme a markup:ReferencedPublication ;
     rdfs:label "XPointer xpointer() Scheme"@en ;
     cit:citedEdition "XPointer xpointer() Scheme. World Wide Web Consortium, 2002. Work in progress." ;
     rdfs:comment "Not a Recommendation and not the pin. This ontology declares no class for it. The Framework examples and the xmlns() example's other part use it and are not axiomatized."@en .
 
-xpointer:citedErrata a markup:ReferencedPublication ;
+xptr:citedErrata a markup:ReferencedPublication ;
     rdfs:label "XPointer errata list"@en ;
     cit:citedEdition "XPointer Recommendation errata of 25 March 2003, at https://www.w3.org/2003/03/REC-xptr-20030325-errata. None as yet." ;
     rdfs:comment "No correction is in force for the Framework, the element() scheme, or the xmlns() scheme. This individual is not an erratum that amends those recommendations."@en .
 
-xpointer:citedHtml a markup:ReferencedPublication ;
+xptr:citedHtml a markup:ReferencedPublication ;
     rdfs:label "HTML 4.01"@en ;
     cit:citedEdition "HTML 4.01 Specification. World Wide Web Consortium, 1999." ;
     rdfs:comment "Non-normative."@en .
 
-xpointer:citedIri a markup:ReferencedPublication ;
+xptr:citedIri a markup:ReferencedPublication ;
     rdfs:label "IRI draft"@en ;
     cit:citedEdition "Internationalized Resource Identifiers (IRI). Internet draft draft-duerst-iri-01, Internet Engineering Task Force, 2002. Work in progress." ;
     rdfs:comment "Non-normative. No IRI class."@en .
 
-xpointer:citedRdf a markup:ReferencedPublication ;
+xptr:citedRdf a markup:ReferencedPublication ;
     rdfs:label "RDF/XML"@en ;
     cit:citedEdition "RDF/XML Syntax Specification. World Wide Web Consortium, 2001." ;
     rdfs:comment "Non-normative."@en .
 
-xpointer:citedSoap a markup:ReferencedPublication ;
+xptr:citedSoap a markup:ReferencedPublication ;
     rdfs:label "SOAP 1.2"@en ;
     cit:citedEdition "SOAP Version 1.2, Parts 0, 1, and 2. World Wide Web Consortium, 2001. Work in progress." ;
     rdfs:comment "Non-normative."@en .
 
-xpointer:citedXinclude a markup:ReferencedPublication ;
+xptr:citedXinclude a markup:ReferencedPublication ;
     rdfs:label "XInclude 1.0"@en ;
     cit:citedEdition "XML Inclusions (XInclude) Version 1.0. World Wide Web Consortium, 2001. Work in progress." ;
     rdfs:comment "Non-normative. Not the later XInclude Recommendation."@en .
 
-xpointer:citedXlink a markup:ReferencedPublication ;
+xptr:citedXlink a markup:ReferencedPublication ;
     rdfs:label "XLink"@en ;
     cit:citedEdition "XML Linking Language (XLink). World Wide Web Consortium, 2001." ;
     rdfs:comment "Non-normative. Not XLink 1.1."@en .

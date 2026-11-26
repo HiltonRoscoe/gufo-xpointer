@@ -1,162 +1,162 @@
-@prefix xpointer: <https://hiltonroscoe.com/ns/gufo/xpointer#> .
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
 @prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
-<https://hiltonroscoe.com/ns/gufo/xpointer#clauses> a owl:Ontology ;
+<https://hiltonroscoe.com/ns/gufo/xptr#clauses> a owl:Ontology ;
     dc:title "XPointer clause manifest"@en ;
     rdfs:comment "Leaf-clause enumeration of the three Recommendations of 25 March 2003. Numbers are prefixed because each recommendation restarts at 1. Extractor section ids are in docs/clause-map.md. Not part of the reasoned ontology."@en .
 
-xpointer:Clause-fw-1 a cov:Clause ;
+xptr:Clause-fw-1 a cov:Clause ;
     cov:clauseNumber "fw-1" ;
     cov:clauseTitle "Framework introduction" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" .
 
-xpointer:Clause-fw-1-1 a cov:Clause ;
+xptr:Clause-fw-1-1 a cov:Clause ;
     cov:clauseNumber "fw-1.1" ;
     cov:clauseTitle "Notation" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" ;
-    cov:parentClause xpointer:Clause-fw-1 .
+    cov:parentClause xptr:Clause-fw-1 .
 
-xpointer:Clause-fw-1-2 a cov:Clause ;
+xptr:Clause-fw-1-2 a cov:Clause ;
     cov:clauseNumber "fw-1.2" ;
     cov:clauseTitle "Terminology" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" ;
-    cov:parentClause xpointer:Clause-fw-1 .
+    cov:parentClause xptr:Clause-fw-1 .
 
-xpointer:Clause-fw-2 a cov:Clause ;
+xptr:Clause-fw-2 a cov:Clause ;
     cov:clauseNumber "fw-2" ;
     cov:clauseTitle "Conformance" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" .
 
-xpointer:Clause-fw-3 a cov:Clause ;
+xptr:Clause-fw-3 a cov:Clause ;
     cov:clauseNumber "fw-3" ;
     cov:clauseTitle "Language and processing" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" .
 
-xpointer:Clause-fw-3-1 a cov:Clause ;
+xptr:Clause-fw-3-1 a cov:Clause ;
     cov:clauseNumber "fw-3.1" ;
     cov:clauseTitle "Syntax" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" ;
-    cov:parentClause xpointer:Clause-fw-3 .
+    cov:parentClause xptr:Clause-fw-3 .
 
-xpointer:Clause-fw-3-2 a cov:Clause ;
+xptr:Clause-fw-3-2 a cov:Clause ;
     cov:clauseNumber "fw-3.2" ;
     cov:clauseTitle "Shorthand pointer" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" ;
-    cov:parentClause xpointer:Clause-fw-3 .
+    cov:parentClause xptr:Clause-fw-3 .
 
-xpointer:Clause-fw-3-3 a cov:Clause ;
+xptr:Clause-fw-3-3 a cov:Clause ;
     cov:clauseNumber "fw-3.3" ;
     cov:clauseTitle "Scheme-based pointer" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" ;
-    cov:parentClause xpointer:Clause-fw-3 .
+    cov:parentClause xptr:Clause-fw-3 .
 
-xpointer:Clause-fw-3-4 a cov:Clause ;
+xptr:Clause-fw-3-4 a cov:Clause ;
     cov:clauseNumber "fw-3.4" ;
     cov:clauseTitle "Namespace binding context" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" ;
-    cov:parentClause xpointer:Clause-fw-3 .
+    cov:parentClause xptr:Clause-fw-3 .
 
-xpointer:Clause-fw-4 a cov:Clause ;
+xptr:Clause-fw-4 a cov:Clause ;
     cov:clauseNumber "fw-4" ;
     cov:clauseTitle "Character escaping" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" .
 
-xpointer:Clause-fw-4-1 a cov:Clause ;
+xptr:Clause-fw-4-1 a cov:Clause ;
     cov:clauseNumber "fw-4.1" ;
     cov:clauseTitle "Escaping contexts" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" ;
-    cov:parentClause xpointer:Clause-fw-4 .
+    cov:parentClause xptr:Clause-fw-4 .
 
-xpointer:Clause-fw-4-2 a cov:Clause ;
+xptr:Clause-fw-4-2 a cov:Clause ;
     cov:clauseNumber "fw-4.2" ;
     cov:clauseTitle "Examples of escaping" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" ;
-    cov:parentClause xpointer:Clause-fw-4 .
+    cov:parentClause xptr:Clause-fw-4 .
 
-xpointer:Clause-fw-A a cov:Clause ;
+xptr:Clause-fw-A a cov:Clause ;
     cov:clauseNumber "fw-A" ;
     cov:clauseTitle "References" ;
     cov:isLeaf false ;
     cov:owningPhase "P2" .
 
-xpointer:Clause-fw-A-1 a cov:Clause ;
+xptr:Clause-fw-A-1 a cov:Clause ;
     cov:clauseNumber "fw-A.1" ;
     cov:clauseTitle "Normative references" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" ;
-    cov:parentClause xpointer:Clause-fw-A .
+    cov:parentClause xptr:Clause-fw-A .
 
-xpointer:Clause-fw-A-2 a cov:Clause ;
+xptr:Clause-fw-A-2 a cov:Clause ;
     cov:clauseNumber "fw-A.2" ;
     cov:clauseTitle "Non-normative references" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" ;
-    cov:parentClause xpointer:Clause-fw-A .
+    cov:parentClause xptr:Clause-fw-A .
 
-xpointer:Clause-el-1 a cov:Clause ;
+xptr:Clause-el-1 a cov:Clause ;
     cov:clauseNumber "el-1" ;
     cov:clauseTitle "element() introduction" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" .
 
-xpointer:Clause-el-2 a cov:Clause ;
+xptr:Clause-el-2 a cov:Clause ;
     cov:clauseNumber "el-2" ;
     cov:clauseTitle "element() conformance" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" .
 
-xpointer:Clause-el-3 a cov:Clause ;
+xptr:Clause-el-3 a cov:Clause ;
     cov:clauseNumber "el-3" ;
     cov:clauseTitle "element() language and processing" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" .
 
-xpointer:Clause-el-A a cov:Clause ;
+xptr:Clause-el-A a cov:Clause ;
     cov:clauseNumber "el-A" ;
     cov:clauseTitle "element() normative references" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" .
 
-xpointer:Clause-ns-1 a cov:Clause ;
+xptr:Clause-ns-1 a cov:Clause ;
     cov:clauseNumber "ns-1" ;
     cov:clauseTitle "xmlns() introduction" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" .
 
-xpointer:Clause-ns-2 a cov:Clause ;
+xptr:Clause-ns-2 a cov:Clause ;
     cov:clauseNumber "ns-2" ;
     cov:clauseTitle "xmlns() conformance" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" .
 
-xpointer:Clause-ns-3 a cov:Clause ;
+xptr:Clause-ns-3 a cov:Clause ;
     cov:clauseNumber "ns-3" ;
     cov:clauseTitle "xmlns() language and processing" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" .
 
-xpointer:Clause-ns-A a cov:Clause ;
+xptr:Clause-ns-A a cov:Clause ;
     cov:clauseNumber "ns-A" ;
     cov:clauseTitle "xmlns() normative references" ;
     cov:isLeaf true ;
     cov:owningPhase "P2" .
 
-xpointer:Clause-ns-B a cov:Clause ;
+xptr:Clause-ns-B a cov:Clause ;
     cov:clauseNumber "ns-B" ;
     cov:clauseTitle "xmlns() non-normative references" ;
     cov:isLeaf true ;

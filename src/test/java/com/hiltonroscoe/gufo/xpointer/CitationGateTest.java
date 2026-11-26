@@ -21,8 +21,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class CitationGateTest {
 
-    // The gate namespace must end in '#'. The citation document IRI is xpointer#citations.
-    private static final String NS = "https://hiltonroscoe.com/ns/gufo/xpointer#";
+    // The gate namespace must end in '#'. The citation document IRI is xptr#citations.
+    private static final String NS = "https://hiltonroscoe.com/ns/gufo/xptr#";
     private static final String MARKUP = "https://hiltonroscoe.com/ns/gufo/markup#";
     private static final String CITATION = "https://hiltonroscoe.com/ns/gufo/citation#";
     private static final Path ROOT = Path.of(System.getProperty("project.root", ".")).toAbsolutePath();
@@ -35,10 +35,10 @@ class CitationGateTest {
                 "https://hiltonroscoe.com/ns/gufo/infoset#",
                 "https://hiltonroscoe.com/ns/gufo/xml#",
                 "https://hiltonroscoe.com/ns/gufo/xmlns#",
-                "https://hiltonroscoe.com/ns/gufo/xpointer#")) {
+                "https://hiltonroscoe.com/ns/gufo/xptr#")) {
             assertFalse(text.contains("owl:imports <" + iri + ">"), iri);
         }
-        assertFalse(text.contains("xpointer:XpointerScheme a owl:Class"));
+        assertFalse(text.contains("xptr:XpointerScheme a owl:Class"));
 
         var cqs = CqCatalog.read(ROOT.resolve("cq/citations-cq.ttl"));
         var openWorld = cqs.stream().filter(CqSpec::openWorldNegative).map(CqSpec::id).toList();
