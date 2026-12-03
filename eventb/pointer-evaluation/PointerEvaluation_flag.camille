@@ -1,0 +1,75 @@
+machine PointerEvaluation_flag /* Concrete outcomes of PointerEvaluation. phase is retained. found records an identification. reported records that an error was delivered to the application. */
+
+refines PointerEvaluation
+
+sees PointerEvaluationCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  found /* True exactly when the outcome is an identification. Not a subresource class. */
+  reported /* True exactly when an error was reported. Not a new situation class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_found found∈BOOL /* The identification flag is Boolean. */
+  @typing_reported reported∈BOOL /* The report flag is Boolean. */
+  @glue_found phase=identified⇔found=TRUE /* An identification is exactly the found flag. */
+  @glue_reported phase=failed⇔reported=TRUE /* A reported error is exactly the failed phase. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ ready
+  @init_found found ≔ FALSE
+  @init_reported reported ≔ FALSE
+  end
+
+  event identify /* A well-formed pointer identified a subresource. */
+  refines evaluate
+  any
+    wellFormed
+    located
+  where
+  @grd_phase phase=ready
+  @grd_wellFormedType wellFormed∈BOOL
+  @grd_locatedType located∈BOOL
+  @grd_wellFormed wellFormed=TRUE
+  @grd_located located=TRUE
+  then
+  @act_phase phase ≔ identified
+  @act_found found ≔ TRUE
+  @act_reported reported ≔ FALSE
+  end
+
+  event failSyntax /* The string is not a pointer. That is an error, and it is reported. */
+  refines evaluate
+  any
+    wellFormed
+  where
+  @grd_phase phase=ready
+  @grd_wellFormedType wellFormed∈BOOL
+  @grd_wellFormed wellFormed=FALSE
+  then
+  @act_phase phase ≔ failed
+  @act_found found ≔ FALSE
+  @act_reported reported ≔ TRUE
+  end
+
+  event failEmpty /* A well-formed pointer identified nothing. A shorthand miss and a scheme-based pointer with no successful part are this error. */
+  refines evaluate
+  any
+    wellFormed
+    located
+  where
+  @grd_phase phase=ready
+  @grd_wellFormedType wellFormed∈BOOL
+  @grd_locatedType located∈BOOL
+  @grd_wellFormed wellFormed=TRUE
+  @grd_located located=FALSE
+  then
+  @act_phase phase ≔ failed
+  @act_found found ≔ FALSE
+  @act_reported reported ≔ TRUE
+  end
+
+end

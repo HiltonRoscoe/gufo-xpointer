@@ -1,0 +1,24 @@
+machine PointerEvaluation /* An XPointer processor evaluates one pointer against one resource. The outcome is an identification of subresources, or an error that is reported to the application. */
+
+sees PointerEvaluationCtx
+
+variables
+  phase /* Phase of this evaluation. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ ready
+  end
+
+  event evaluate /* Attempt the pointer. Syntax and whether anything was identified select the after-state on the concrete machine. */
+  where
+  @grd_phase phase=ready
+  then
+  @act_phase phase :∈ {identified, failed}
+  end
+
+end

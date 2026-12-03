@@ -24,6 +24,8 @@ The gate is the OWL 2 DL profile, HermiT consistency and coherence, gUFO SHACL, 
 
 Definitions in the Turtle are original wording. `xptr:specQuote` is declared and unused.
 
+Event-B reads the same three Recommendations. The closure document for a term declared in the pointer module is `https://hiltonroscoe.com/ns/gufo/xptr#pointer`, which imports the spine, gUFO, and markup. Infoset, XML, Namespaces, XML Schema, and the URI and IRI ontologies are not imported, so a sentence whose value is one of those classes is recorded. Camille text under `eventb/` is the source. The registry is `eventb/xpointer-eventb-coverage.ttl`. It imports the Event-B coverage vocabulary and does not import the pointer module. Four developments discharge a before and an after: pointer evaluation ends identified or failed and reports an error; an unsupported or empty scheme part is skipped; an `element()` miss identifies nothing and is not a framework error; an `xmlns()` part identifies nothing and evaluation continues. The binding-context update `binding ≔ binding∪{prefix↦namespaceName}` is recorded because the checker rejects `∪`, and the same rejection keeps the child-sequence step, the left-to-right index, document order, the circumflex rewrite, and the error count out of the machines.
+
 When the gate fails, use `skills/ontology-inconsistency-triage/`. Fix a modeling error. Stop when the specification text does not force the reading.
 
 ```
@@ -40,6 +42,7 @@ ontology/extracted-manifest.txt  re-extraction of references/
 ontology/provisions.tsv        requirement rows from that extraction
 cq/                            competency-question catalogs the gate executes
 docs/clause-map.md             clause to phase map
+eventb/                        Camille developments and the Event-B coverage registry
 tests are under src/test/java
 skills/ontology-inconsistency-triage/
 ci/gate.ps1
