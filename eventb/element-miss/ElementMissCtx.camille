@@ -1,0 +1,13 @@
+context ElementMissCtx /* Phase of an element() part that identifies nothing. Machine state, not a gUFO class. */
+
+sets
+  Phase /* pending or missed. */
+
+constants
+  pending
+  missed
+
+axioms
+  @phases partition(Phase,{pending},{missed}) /* The part is pending, or it identified no element. */
+
+end

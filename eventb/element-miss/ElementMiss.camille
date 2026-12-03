@@ -1,0 +1,24 @@
+machine ElementMiss /* An element() part that does not locate an element identifies no subresource. */
+
+sees ElementMissCtx
+
+variables
+  phase /* Phase of this element() part. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event miss /* The part identifies nothing. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ missed
+  end
+
+end

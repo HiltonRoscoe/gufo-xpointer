@@ -1,0 +1,13 @@
+context SchemeSkipCtx /* Phase of skipping one pointer part. Machine state, not a gUFO class. */
+
+sets
+  Phase /* pending or passed. */
+
+constants
+  pending
+  passed
+
+axioms
+  @phases partition(Phase,{pending},{passed}) /* The part is still pending, or it has been passed over. */
+
+end

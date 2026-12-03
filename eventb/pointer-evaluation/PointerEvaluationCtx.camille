@@ -1,0 +1,14 @@
+context PointerEvaluationCtx /* Phase of a pointer evaluation. Machine state, not a gUFO class. */
+
+sets
+  Phase /* ready, identified, or failed. */
+
+constants
+  ready
+  identified
+  failed
+
+axioms
+  @phases partition(Phase,{ready},{identified},{failed}) /* The three phases are distinct. */
+
+end

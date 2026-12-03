@@ -1,0 +1,570 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix xptr: <https://hiltonroscoe.com/ns/gufo/xptr#> .
+
+# Sentences of the three XPointer Recommendations of 25 March 2003.
+# Not part of the reasoned ontology. The reasoned modules do not import
+# this document or https://hiltonroscoe.com/ns/gufo/eventb-coverage#.
+
+<https://hiltonroscoe.com/ns/gufo/xptr#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "XPointer Event-B coverage"@en ;
+    rdfs:comment "Behavioral sentences of the Framework, the element() scheme, and the xmlns() scheme, Recommendations of 25 March 2003. Camille developments live in sibling directories. This registry does not import the XPointer ontology."@en .
+
+# --- pointer evaluation -------------------------------------------------------
+
+xptr:EventB-pointer-evaluation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xptr:PointerEvaluation ;
+    ebcov:rodinComponent "PointerEvaluation.bum" ;
+    ebcov:rodinElement "evaluate" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:action "phase :∈ {identified, failed}" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerEvaluation; carrier: none; class: Transition; claim: phase=ready / phase=identified or phase=failed. The processor takes a resource and a pointer whose non-XPointer escaping has already been reversed, and the outcome is an identification of subresources or an error. The count of errors is a separate sentence. xptr:appliedTo stays a functional link."@en ;
+    rdfs:label "pointer evaluation abstract event"@en .
+
+xptr:EventB-pointer-evaluation-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "PointerEvaluationCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerEvaluation; carrier: none; class: Transition; claim: machine-state ready identified failed. Phase partition ready, identified, and failed is machine state. It is not a gUFO class."@en ;
+    rdfs:label "pointer evaluation phase"@en .
+
+xptr:EventB-pointer-evaluation-identify a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xptr:PointerEvaluation ;
+    ebcov:rodinComponent "PointerEvaluation_flag.bum" ;
+    ebcov:rodinElement "identify" ;
+    ebcov:refines "evaluate" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:guard "wellFormed∈BOOL" ;
+    ebcov:guard "located∈BOOL" ;
+    ebcov:guard "wellFormed=TRUE" ;
+    ebcov:guard "located=TRUE" ;
+    ebcov:action "phase ≔ identified" ;
+    ebcov:action "found ≔ TRUE" ;
+    ebcov:action "reported ≔ FALSE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerEvaluation; carrier: none; class: Transition; claim: phase=ready and wellFormed and located / phase=identified. A well-formed pointer that identifies a subresource ends identified. Which subresource is the document-order sentence, not this flag."@en ;
+    rdfs:label "pointer evaluation identify"@en .
+
+xptr:EventB-pointer-evaluation-fail-syntax a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.1" ;
+    ebcov:clauseNumber "fw-2" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xptr:PointerEvaluation ;
+    ebcov:rodinComponent "PointerEvaluation_flag.bum" ;
+    ebcov:rodinElement "failSyntax" ;
+    ebcov:refines "evaluate" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:guard "wellFormed∈BOOL" ;
+    ebcov:guard "wellFormed=FALSE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "found ≔ FALSE" ;
+    ebcov:action "reported ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerEvaluation; carrier: none; class: Transition; claim: phase=ready and not wellFormed / phase=failed and reported. A string that is not a pointer is an error, and a conforming processor reports that error to the application. xptr:SyntaxError stays the situation type and is not the subject."@en ;
+    rdfs:label "pointer evaluation syntax failure"@en .
+
+xptr:EventB-pointer-evaluation-fail-empty a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3" ;
+    ebcov:clauseNumber "fw-3.2" ;
+    ebcov:clauseNumber "fw-3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xptr:PointerEvaluation ;
+    ebcov:rodinComponent "PointerEvaluation_flag.bum" ;
+    ebcov:rodinElement "failEmpty" ;
+    ebcov:refines "evaluate" ;
+    ebcov:guard "phase=ready" ;
+    ebcov:guard "wellFormed∈BOOL" ;
+    ebcov:guard "located∈BOOL" ;
+    ebcov:guard "wellFormed=TRUE" ;
+    ebcov:guard "located=FALSE" ;
+    ebcov:action "phase ≔ failed" ;
+    ebcov:action "found ≔ FALSE" ;
+    ebcov:action "reported ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerEvaluation; carrier: none; class: Transition; claim: phase=ready and wellFormed and not located / phase=failed and reported. A shorthand that identifies no element, and a scheme-based pointer of which no part identifies a subresource, are errors and are reported. xptr:IdentificationFailure stays the situation type."@en ;
+    rdfs:label "pointer evaluation empty failure"@en .
+
+xptr:EventB-pointer-evaluation-glue-found a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PointerEvaluation_flag.bum" ;
+    ebcov:rodinElement "glue_found" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerEvaluation; carrier: none; class: Transition; claim: phase=identified⇔found=TRUE. Gluing invariant. The proof links an identification to the found flag."@en ;
+    rdfs:label "pointer evaluation found glue"@en .
+
+xptr:EventB-pointer-evaluation-glue-reported a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3" ;
+    ebcov:clauseNumber "fw-2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PointerEvaluation_flag.bum" ;
+    ebcov:rodinElement "glue_reported" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerEvaluation; carrier: none; class: Transition; claim: phase=failed⇔reported=TRUE. Gluing invariant. The proof links a reported error to the failed phase."@en ;
+    rdfs:label "pointer evaluation reported glue"@en .
+
+xptr:EventB-pointer-evaluation-found a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PointerEvaluation_flag.bum" ;
+    ebcov:rodinElement "found" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerEvaluation; carrier: none; class: Transition; claim: found=TRUE. The flag records an identification. It is not a subresource and not xptr:addresses."@en ;
+    rdfs:label "pointer evaluation found flag"@en .
+
+xptr:EventB-pointer-evaluation-reported a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-2" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "PointerEvaluation_flag.bum" ;
+    ebcov:rodinElement "reported" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerEvaluation; carrier: none; class: Transition; claim: reported=TRUE. The flag records that the error was delivered to the application. It is not a new situation class."@en ;
+    rdfs:label "pointer evaluation reported flag"@en .
+
+# --- scheme skip --------------------------------------------------------------
+
+xptr:EventB-scheme-skip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xptr:PointerPart ;
+    ebcov:rodinComponent "SchemeSkip.bum" ;
+    ebcov:rodinElement "skip" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ passed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerPart; carrier: none; class: Transition; claim: phase=pending / phase=passed. A part the processor does not support, or a part that identifies no subresource, is not the result, and evaluation continues. The machine does not reclassify the part as an event type. Which later part is the first success is the index sentence."@en ;
+    rdfs:label "scheme skip abstract event"@en .
+
+xptr:EventB-scheme-skip-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SchemeSkipCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerPart; carrier: none; class: Transition; claim: machine-state pending passed. Phase partition pending and passed is machine state. It is not a gUFO class."@en ;
+    rdfs:label "scheme skip phase"@en .
+
+xptr:EventB-scheme-skip-unsupported a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xptr:PointerPart ;
+    ebcov:rodinComponent "SchemeSkip_flag.bum" ;
+    ebcov:rodinElement "skipUnsupported" ;
+    ebcov:refines "skip" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "supported∈BOOL" ;
+    ebcov:guard "supported=FALSE" ;
+    ebcov:action "phase ≔ passed" ;
+    ebcov:action "skippedPart ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerPart; carrier: none; class: Transition; claim: phase=pending and scheme unsupported / phase=passed. An unsupported scheme, including a prefix with no binding or a pair the processor does not support, skips that part. The binding function itself is the override sentence."@en ;
+    rdfs:label "scheme skip unsupported"@en .
+
+xptr:EventB-scheme-skip-empty a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xptr:PointerPart ;
+    ebcov:rodinComponent "SchemeSkip_flag.bum" ;
+    ebcov:rodinElement "skipEmpty" ;
+    ebcov:refines "skip" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "located∈BOOL" ;
+    ebcov:guard "located=FALSE" ;
+    ebcov:action "phase ≔ passed" ;
+    ebcov:action "skippedPart ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerPart; carrier: none; class: Transition; claim: phase=pending and part identifies nothing / phase=passed. When a part identifies no subresource, evaluation continues with the next part."@en ;
+    rdfs:label "scheme skip empty"@en .
+
+xptr:EventB-scheme-skip-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SchemeSkip_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerPart; carrier: none; class: Transition; claim: phase=passed⇔skippedPart=TRUE. Gluing invariant. The proof links a passed-over part to the flag."@en ;
+    rdfs:label "scheme skip glue"@en .
+
+xptr:EventB-scheme-skip-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SchemeSkip_flag.bum" ;
+    ebcov:rodinElement "skippedPart" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerPart; carrier: none; class: Transition; claim: skippedPart=TRUE. The flag records that this part is not the result. It is not a new class."@en ;
+    rdfs:label "scheme skip flag"@en .
+
+# --- element() miss -----------------------------------------------------------
+
+xptr:EventB-element-miss a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "el-3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xptr:ElementPointerPart ;
+    ebcov:rodinComponent "ElementMiss.bum" ;
+    ebcov:rodinElement "miss" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ missed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#ElementPointerPart; carrier: none; class: Transition; claim: phase=pending / phase=missed. An element() part that does not locate an element identifies no subresource. The machine does not reclassify the part as an event type. The nth-child walk is a separate sentence."@en ;
+    rdfs:label "element miss abstract event"@en .
+
+xptr:EventB-element-miss-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "el-3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "ElementMissCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#ElementPointerPart; carrier: none; class: Transition; claim: machine-state pending missed. Phase partition pending and missed is machine state. It is not a gUFO class."@en ;
+    rdfs:label "element miss phase"@en .
+
+xptr:EventB-element-miss-syntax a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "el-3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xptr:ElementPointerPart ;
+    ebcov:rodinComponent "ElementMiss_flag.bum" ;
+    ebcov:rodinElement "missSyntax" ;
+    ebcov:refines "miss" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "conforming∈BOOL" ;
+    ebcov:guard "conforming=FALSE" ;
+    ebcov:action "phase ≔ missed" ;
+    ebcov:action "noElement ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#ElementPointerPart; carrier: none; class: Transition; claim: phase=pending and scheme data does not conform / phase=missed. Scheme data that is not the element() syntax identifies no subresource. That miss is not a framework syntax error."@en ;
+    rdfs:label "element miss syntax"@en .
+
+xptr:EventB-element-miss-unlocated a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "el-3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xptr:ElementPointerPart ;
+    ebcov:rodinComponent "ElementMiss_flag.bum" ;
+    ebcov:rodinElement "missUnlocated" ;
+    ebcov:refines "miss" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "located∈BOOL" ;
+    ebcov:guard "located=FALSE" ;
+    ebcov:action "phase ≔ missed" ;
+    ebcov:action "noElement ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#ElementPointerPart; carrier: none; class: Transition; claim: phase=pending and the name or the child sequence locates nothing / phase=missed. If either piece fails to locate an element, the part identifies nothing. A shorthand miss of the whole pointer remains the evaluation error; this part does not."@en ;
+    rdfs:label "element miss unlocated"@en .
+
+xptr:EventB-element-miss-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "el-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ElementMiss_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#ElementPointerPart; carrier: none; class: Transition; claim: phase=missed⇔noElement=TRUE. Gluing invariant. The proof links a miss to the flag."@en ;
+    rdfs:label "element miss glue"@en .
+
+xptr:EventB-element-miss-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "el-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ElementMiss_flag.bum" ;
+    ebcov:rodinElement "noElement" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#ElementPointerPart; carrier: none; class: Transition; claim: noElement=TRUE. The flag records that no element was identified. It is not a new class."@en ;
+    rdfs:label "element miss flag"@en .
+
+xptr:EventB-element-miss-not-error a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "el-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ElementMiss_flag.bum" ;
+    ebcov:rodinElement "noFrameworkError" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#ElementPointerPart; carrier: none; class: Transition; claim: frameworkError=FALSE. Failure to identify an element with element() does not report an XPointer Framework error. xptr:IdentificationFailure stays the situation type of a whole-pointer failure."@en ;
+    rdfs:label "element miss is not a framework error"@en .
+
+xptr:EventB-element-miss-error-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "el-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "ElementMiss_flag.bum" ;
+    ebcov:rodinElement "frameworkError" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#ElementPointerPart; carrier: none; class: Transition; claim: frameworkError stays false. The flag is machine state for the framework error this part does not raise. It is not a second situation class."@en ;
+    rdfs:label "element miss error flag"@en .
+
+# --- xmlns() continue ---------------------------------------------------------
+
+xptr:EventB-xmlns-continue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "ns-3" ;
+    ebcov:status "machine" ;
+    ebcov:subject xptr:XmlnsPointerPart ;
+    ebcov:rodinComponent "XmlnsContinue.bum" ;
+    ebcov:rodinElement "continue" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ continued" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#XmlnsPointerPart; carrier: none; class: Transition; claim: phase=pending / phase=continued. An xmlns() part never identifies a subresource, so evaluation always continues with the next part. The machine does not reclassify the part as an event type. The binding it may add is the override sentence."@en ;
+    rdfs:label "xmlns continue abstract event"@en .
+
+xptr:EventB-xmlns-continue-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "ns-3" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "XmlnsContinueCtx.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#XmlnsPointerPart; carrier: none; class: Transition; claim: machine-state pending continued. Phase partition pending and continued is machine state. It is not a gUFO class."@en ;
+    rdfs:label "xmlns continue phase"@en .
+
+xptr:EventB-xmlns-continue-concrete a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "ns-3" ;
+    ebcov:status "refinement" ;
+    ebcov:subject xptr:XmlnsPointerPart ;
+    ebcov:rodinComponent "XmlnsContinue_flag.bum" ;
+    ebcov:rodinElement "continue" ;
+    ebcov:refines "continue" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:action "phase ≔ continued" ;
+    ebcov:action "continuedOn ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#XmlnsPointerPart; carrier: none; class: Transition; claim: phase=pending / phase=continued / continuedOn=TRUE. Concrete event of the same transition. It repeats the abstract guards and actions and sets continuedOn."@en ;
+    rdfs:label "xmlns continue concrete event"@en .
+
+xptr:EventB-xmlns-continue-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "ns-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "XmlnsContinue_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#XmlnsPointerPart; carrier: none; class: Transition; claim: phase=continued⇔continuedOn=TRUE. Gluing invariant. The proof links continuation to the flag."@en ;
+    rdfs:label "xmlns continue glue"@en .
+
+xptr:EventB-xmlns-continue-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "ns-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "XmlnsContinue_flag.bum" ;
+    ebcov:rodinElement "continuedOn" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#XmlnsPointerPart; carrier: none; class: Transition; claim: continuedOn=TRUE. The flag records that evaluation continued. It is not a new class."@en ;
+    rdfs:label "xmlns continue flag"@en .
+
+xptr:EventB-xmlns-continue-nothing a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "ns-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "XmlnsContinue_flag.bum" ;
+    ebcov:rodinElement "addressesNothing" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#XmlnsPointerPart; carrier: none; class: Transition; claim: addressed=FALSE. The part identifies no subresource. xptr:addresses stays the functional link, and the cardinality zero stays in the ontology."@en ;
+    rdfs:label "xmlns part addresses nothing"@en .
+
+xptr:EventB-xmlns-continue-addressed a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "ns-3" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "XmlnsContinue_flag.bum" ;
+    ebcov:rodinElement "addressed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#XmlnsPointerPart; carrier: none; class: Transition; claim: addressed stays false. The flag is machine state for the subresource this part does not identify. It is not a second class."@en ;
+    rdfs:label "xmlns addressed flag"@en .
+
+# --- recorded: checker rejections --------------------------------------------
+
+xptr:EventB-binding-override a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.4" ;
+    ebcov:clauseNumber "ns-3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xptr:NamespaceBindingContext ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#XmlnsPointerPart; carrier: https://hiltonroscoe.com/ns/gufo/xptr#NamespaceBindingContext; class: Transition; claim: initial xml binding http://www.w3.org/XML/1998/namespace / binding ≔ binding∪{prefix↦namespaceName}. Before the first part the context holds the prefix xml bound to http://www.w3.org/XML/1998/namespace, the Framework spelling, not the single-slash spelling in the xmlns() scheme text. A later part overrides an existing prefix, and an attempt to rebind xml, the XML namespace, xmlns, or the xmlns namespace leaves the context unchanged. Data that is not the scheme syntax contributes no entry. https://hiltonroscoe.com/ns/gufo/xptr#EventB-xmlns-continue already has this event, and its after-value is continued, not the updated context. EventBText rejects that assignment at '∪', so the sentence is recorded instead of being weakened to a Boolean."@en ;
+    rdfs:label "namespace binding override"@en .
+
+xptr:EventB-child-step a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "el-3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xptr:ChildSequence ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#ElementPointerPart; carrier: https://hiltonroscoe.com/ns/gufo/xptr#ChildSequence; class: Transition; claim: an element already reached / child ≔ child+1. Each integer n selects the nth child element of the element already reached, and the integer after the first slash selects a top-level element. https://hiltonroscoe.com/ns/gufo/xptr#EventB-element-miss already has this event, and its after-value is missed, not the child reached by the integer. EventBText rejects that assignment at '+', so the walk is recorded instead of being weakened to a Boolean."@en ;
+    rdfs:label "child sequence step"@en .
+
+xptr:EventB-part-index a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xptr:SchemeBasedPointer ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xptr#SchemeBasedPointer; class: Transition; claim: parts still to the right / index ≔ index+1. Parts are evaluated from left to right, the first part that identifies a subresource is the result, and later parts are not evaluated. https://hiltonroscoe.com/ns/gufo/xptr#EventB-pointer-evaluation already has this event, and its after-values are identified and failed, not the position of the successful part. EventBText rejects that assignment at '+', so the index is recorded instead of opening a second machine."@en ;
+    rdfs:label "left-to-right part index"@en .
+
+xptr:EventB-document-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.2" ;
+    ebcov:clauseNumber "el-3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xptr:ElementAddress ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#ShorthandPointer; carrier: https://hiltonroscoe.com/ns/gufo/xptr#ElementAddress; class: Transition; claim: a matching identifier / address ∈ {e | identifier(e)=token}. A shorthand, and an element() name used alone, identifies the first element in document order whose identifier matches the token. EventBText rejects that predicate at '|', so the selection is recorded instead of being weakened to the found flag. The information-item carrier is not imported."@en ;
+    rdfs:label "first element in document order"@en .
+
+xptr:EventB-circumflex a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.1" ;
+    ebcov:clauseNumber "fw-4.1" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xptr:SchemeData ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#SchemeData; class: Transition; claim: escaped scheme data / data ≔ ^caret. An unbalanced parenthesis is escaped with a preceding circumflex, a literal circumflex is written as two circumflexes, and any other circumflex is an error. The processor reverses those XPointer-significant escapes and no others. EventBText rejects that assignment at '^', so the rewrite is recorded instead of being weakened to the wellFormed flag."@en ;
+    rdfs:label "circumflex escape"@en .
+
+xptr:EventB-error-count a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xptr:PointerEvaluation ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerEvaluation; carrier: none; class: Transition; claim: phase=ready / errors ≔ errors+1. The output may be one or more errors. https://hiltonroscoe.com/ns/gufo/xptr#EventB-pointer-evaluation already has this event, and its after-values are identified and failed, not a count. EventBText rejects that assignment at '+', so the count is recorded instead of being weakened to the reported flag."@en ;
+    rdfs:label "error count"@en .
+
+# --- recorded: undetermined and not imported ---------------------------------
+
+xptr:EventB-application-recovery a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-1.2" ;
+    ebcov:clauseNumber "fw-1" ;
+    ebcov:clauseNumber "fw-2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xptr:Application ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#Application; class: Undetermined; claim: unresolved. Once the application has the subresources, what it does is defined by its own data format, and the Framework does not choose that behavior. After a reported framework error the application may terminate or recover in any fashion. No single after-state is named."@en ;
+    rdfs:label "application recovery"@en .
+
+xptr:EventB-external-identifier a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xptr:ExternallyDeterminedIdentifier ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#ExternallyDeterminedIdentifier; class: Undetermined; claim: unresolved. An externally-determined identifier is supplied by the application through mechanisms outside this specification. The edition does not name the value those mechanisms produce."@en ;
+    rdfs:label "externally-determined identifier"@en .
+
+xptr:EventB-identifier-agreement a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xptr:Identifier ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#Identifier; class: Undetermined; claim: unresolved. An element may carry a DTD-determined identifier, a schema-determined identifier, and an externally-determined identifier. The edition warns that interoperability may suffer when those values differ, and it does not choose one of them."@en ;
+    rdfs:label "identifier agreement"@en .
+
+xptr:EventB-schema-or-dtd a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xptr:XPointerProcessor ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#XPointerProcessor; class: Undetermined; claim: unresolved. A conforming processor is not required to perform DTD or schema processing. If it does, shorthand processing uses the identifiers that processing provides. The edition does not choose whether that processing occurs."@en ;
+    rdfs:label "optional DTD or schema processing"@en .
+
+xptr:EventB-infoset-properties a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xptr:XmlResource ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#XmlResource; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/infoset#. Processor behavior depends on information items and properties tabulated from the 2001 XML Information Set, including the document element, children, attributes, attribute type, and normalized value, and on the extension that reports ordered root elements of an external parsed entity. The closure document https://hiltonroscoe.com/ns/gufo/xptr#pointer does not import that ontology. No class carrying fw-2 is declared in https://hiltonroscoe.com/ns/gufo/infoset#."@en ;
+    rdfs:label "information set properties"@en .
+
+xptr:EventB-schema-walk a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-2" ;
+    ebcov:clauseNumber "fw-3.2" ;
+    ebcov:clauseNumber "el-2" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xptr:SchemaDeterminedIdentifier ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#SchemaDeterminedIdentifier; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsd11-structures#. A schema-determined identifier is read from PSVI type properties, following base type definitions until the name ID in the XML Schema namespace. The cited edition is XML Schema Part 1 (2001). https://hiltonroscoe.com/ns/gufo/xsd11-structures# models a different edition and is not imported by https://hiltonroscoe.com/ns/gufo/xptr#pointer."@en ;
+    rdfs:label "schema base-type walk"@en .
+
+xptr:EventB-percent-encoding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-4.1" ;
+    ebcov:clauseNumber "fw-2" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/rfc3986-uri#. Inserting a pointer into an IRI escapes percent signs, and disallowed URI characters are replaced by UTF-8 percent-encoding. The application reverses those encodings before the processor sees the pointer. No class carries fw-4.1 in https://hiltonroscoe.com/ns/gufo/xptr# or https://hiltonroscoe.com/ns/gufo/xptr#pointer. The cited editions are RFC 2396 and the IRI draft. https://hiltonroscoe.com/ns/gufo/rfc3986-uri# and https://hiltonroscoe.com/ns/gufo/rfc3987-iri# model other editions and are not imported."@en ;
+    rdfs:label "percent encoding"@en .
+
+xptr:EventB-unicode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-4" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The character repertoire is the Unicode Standard. The bibliographic entry names no edition. No class carries fw-4 in https://hiltonroscoe.com/ns/gufo/xptr# or https://hiltonroscoe.com/ns/gufo/xptr#pointer, so there is no character to put in a machine."@en ;
+    rdfs:label "Unicode repertoire"@en .
+
+xptr:EventB-notation a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-1.1" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. Section 1.1 points the requirement words at RFC 2119 and the grammar notation at the XML recommendation. No class carries fw-1.1 in https://hiltonroscoe.com/ns/gufo/xptr# or https://hiltonroscoe.com/ns/gufo/xptr#pointer."@en ;
+    rdfs:label "notation"@en .
+
+xptr:EventB-xpointer-scheme a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-4.2" ;
+    ebcov:clauseNumber "fw-A.2" ;
+    ebcov:clauseNumber "ns-3" ;
+    ebcov:clauseNumber "ns-B" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xptr#. The escaping examples and the xmlns() customer example use the xpointer() scheme, a 2002 work in progress. This ontology does not declare that scheme, and no ontology of it is imported. No class carries those example clauses in https://hiltonroscoe.com/ns/gufo/xptr# or https://hiltonroscoe.com/ns/gufo/xptr#pointer."@en ;
+    rdfs:label "xpointer() scheme examples"@en .
+
+xptr:EventB-appendices a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-A.1" ;
+    ebcov:clauseNumber "fw-A.2" ;
+    ebcov:clauseNumber "el-A" ;
+    ebcov:clauseNumber "ns-A" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Undetermined; claim: unresolved. The appendices name publications already recorded as citations. The element() and xmlns() appendices date the Framework 2002; the pin is 25 March 2003. They add no after-state. No class carries these clauses in https://hiltonroscoe.com/ns/gufo/xptr# or https://hiltonroscoe.com/ns/gufo/xptr#pointer."@en ;
+    rdfs:label "appendices"@en .
+
+xptr:EventB-reserved-prefix-advice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.4" ;
+    ebcov:status "recorded" ;
+    ebcov:subject xptr:NamespaceBinding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#NamespaceBinding; class: Undetermined; claim: unresolved. Prefixes beginning with the letters x, m, and l in any case are reserved, and users should not use them except as XML defines. The edition does not say what a processor does when such a prefix appears, beyond the four bindings that leave the context unchanged."@en ;
+    rdfs:label "reserved prefix advice"@en .
+
+# --- left in OWL --------------------------------------------------------------
+
+xptr:EventB-language a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xptr:XPointerLanguage ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#XPointerLanguage; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#FormalLanguage. The language is the Framework together with the element() and xmlns() schemes. The four XML media types are the intended fragment-identifier uses, and other media types are encouraged, so they are not a closed enumeration."@en ;
+    rdfs:label "XPointer language"@en .
+
+xptr:EventB-terminology a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xptr:Pointer ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#Pointer; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xptr#ShorthandPointer https://hiltonroscoe.com/ns/gufo/xptr#SchemeBasedPointer. A pointer is a shorthand or a scheme-based pointer, and it is not a pointer part, a scheme, or a subresource. The processor and the application are disjoint kinds of object, each disjoint from a resource. Those facts have no before and no after."@en ;
+    rdfs:label "pointer terminology"@en .
+
+xptr:EventB-resources a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-2" ;
+    ebcov:clauseNumber "fw-3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xptr:XmlResource ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#XmlResource; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xptr#XmlDocumentResource https://hiltonroscoe.com/ns/gufo/xptr#ExternalParsedEntity. A resource is a document, with one document element, or an external parsed entity, with one or more top-level elements and no document element. The two subkinds are disjoint. The ordered list of those elements is the information-set sentence."@en ;
+    rdfs:label "XML resources"@en .
+
+xptr:EventB-conformance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-2" ;
+    ebcov:clauseNumber "el-2" ;
+    ebcov:clauseNumber "ns-2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xptr:FrameworkConformance ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#FrameworkConformance; class: Classification; claim: subclass https://hiltonroscoe.com/ns/gufo/markup#Constraint. The Framework defines no minimum level beyond itself. A processor may support further schemes and then documents those schemes. A processor that claims element() or xmlns() implements that scheme. xptr:documentsScheme stays the link. These are constraints, not phases."@en ;
+    rdfs:label "conformance constraints"@en .
+
+xptr:EventB-syntax-classes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xptr:PointerPart ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#PointerPart; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xptr#hasScheme. A pointer part has one scheme and scheme data. A scheme-based pointer has at least one part. xptr:SyntaxError and xptr:IdentificationFailure are disjoint situation types under xptr:PointerError. The productions are the shape of one pointer, not a phase."@en ;
+    rdfs:label "syntax classes"@en .
+
+xptr:EventB-part-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xptr:SchemeBasedPointer ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#SchemeBasedPointer; class: Shape; claim: order https://hiltonroscoe.com/ns/gufo/xptr#PointerPart. The parts of one scheme-based pointer are all present together, separated by white space. That order is not a phase. A step that passes over a part or reports the first success is a separate sentence."@en ;
+    rdfs:label "pointer part order"@en .
+
+xptr:EventB-scheme-names a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.3" ;
+    ebcov:clauseNumber "el-1" ;
+    ebcov:clauseNumber "ns-1" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xptr:Scheme ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#Scheme; class: Classification; claim: enumeration element xmlns. A scheme name has a local part and, when qualified, one namespace name. Unqualified names are reserved for W3C Recommendations. The element() scheme's local part is element and the xmlns() scheme's local part is xmlns. The two schemes are disjoint, and each is disjoint from a pointer and from a pointer part."@en ;
+    rdfs:label "scheme names"@en .
+
+xptr:EventB-identifiers a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xptr:Identifier ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#Identifier; class: Classification; claim: enumeration https://hiltonroscoe.com/ns/gufo/xptr#SchemaDeterminedIdentifier https://hiltonroscoe.com/ns/gufo/xptr#DtdDeterminedIdentifier https://hiltonroscoe.com/ns/gufo/xptr#ExternallyDeterminedIdentifier. The three identifier kinds are disjoint. A shorthand uses one of them. Uniqueness of the value is not required. The schema walk that finds one of them is not imported."@en ;
+    rdfs:label "identifier kinds"@en .
+
+xptr:EventB-binding-pair a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3.4" ;
+    ebcov:clauseNumber "fw-1.2" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xptr:NamespaceBinding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#NamespaceBinding; class: Classification; claim: functional https://hiltonroscoe.com/ns/gufo/xptr#prefix. A binding is one prefix and one namespace name. It is not a relator. A context has those bindings. The prefix used in a pointer need not be the prefix used in the resource. Those facts have no before and no after. The update of the context is the override sentence."@en ;
+    rdfs:label "namespace binding pair"@en .
+
+xptr:EventB-element-ignores-context a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "el-3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xptr:ElementPointerPart ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#ElementPointerPart; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/xptr#NamespaceBindingContext. The element() scheme does not use the namespace binding context, because its data has no qualified name. Scheme data is a name token, a child sequence, or both, and the part addresses at most one element. Those restrictions have no before and no after."@en ;
+    rdfs:label "element() ignores the binding context"@en .
+
+xptr:EventB-xmlns-cardinality a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "ns-3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xptr:XmlnsPointerPart ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/xptr#XmlnsPointerPart; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xptr#contributesBinding. The part has one scheme, one piece of scheme data, and one binding it contributes, and it addresses nothing. xptr:addresses keeps cardinality zero. That cardinality is not the continuation event."@en ;
+    rdfs:label "xmlns() cardinalities"@en .
+
+xptr:EventB-evaluation-links a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "fw-3" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject xptr:PointerEvaluation ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/xptr#PointerEvaluation; carrier: https://hiltonroscoe.com/ns/gufo/xptr#PointerEvaluation; class: Classification; claim: cardinality https://hiltonroscoe.com/ns/gufo/xptr#appliedTo. An evaluation is applied to one resource and evaluates one pointer. The processor participates; it is not the event. xptr:Subresource is an address inside a resource, aligned with the information item and not a subclass of it. Those links have no before and no after."@en ;
+    rdfs:label "evaluation links"@en .

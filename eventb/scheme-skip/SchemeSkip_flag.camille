@@ -1,0 +1,49 @@
+machine SchemeSkip_flag /* Concrete reasons a part is skipped. phase is retained. skippedPart records that this part is not the result. */
+
+refines SchemeSkip
+
+sees SchemeSkipCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  skippedPart /* True exactly when this part was passed over. Not a new class. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_skippedPart skippedPart∈BOOL /* The skip flag is Boolean. */
+  @glue phase=passed⇔skippedPart=TRUE /* Passing over the part is exactly the flag. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_skippedPart skippedPart ≔ FALSE
+  end
+
+  event skipUnsupported /* The processor does not support the scheme, including a prefix the binding context does not contain. */
+  refines skip
+  any
+    supported
+  where
+  @grd_phase phase=pending
+  @grd_supportedType supported∈BOOL
+  @grd_supported supported=FALSE
+  then
+  @act_phase phase ≔ passed
+  @act_skippedPart skippedPart ≔ TRUE
+  end
+
+  event skipEmpty /* The part identifies no subresource, so the next part may be evaluated. */
+  refines skip
+  any
+    located
+  where
+  @grd_phase phase=pending
+  @grd_locatedType located∈BOOL
+  @grd_located located=FALSE
+  then
+  @act_phase phase ≔ passed
+  @act_skippedPart skippedPart ≔ TRUE
+  end
+
+end
