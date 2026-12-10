@@ -1,0 +1,24 @@
+machine SchemeSkip /* One pointer part is not the result, and evaluation of the pointer continues. */
+
+sees SchemeSkipCtx
+
+variables
+  phase /* Phase of this part. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event skip /* Pass over this part. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ passed
+  end
+
+end

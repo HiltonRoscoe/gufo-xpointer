@@ -1,0 +1,13 @@
+context XmlnsContinueCtx /* Phase of an xmlns() part. Machine state, not a gUFO class. */
+
+sets
+  Phase /* pending or continued. */
+
+constants
+  pending
+  continued
+
+axioms
+  @phases partition(Phase,{pending},{continued}) /* The part is pending, or evaluation has continued past it. */
+
+end

@@ -1,0 +1,36 @@
+machine XmlnsContinue_flag /* The part addresses nothing and evaluation continues. phase is retained. The binding update is not this variable. */
+
+refines XmlnsContinue
+
+sees XmlnsContinueCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  continuedOn /* True exactly when evaluation continued. */
+  addressed /* Stays false. The part identifies no subresource. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_continuedOn continuedOn∈BOOL /* The continue flag is Boolean. */
+  @typing_addressed addressed∈BOOL /* The address flag is Boolean. */
+  @glue phase=continued⇔continuedOn=TRUE /* Continuing is exactly the flag. */
+  @addressesNothing addressed=FALSE /* This part identifies no subresource. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_continuedOn continuedOn ≔ FALSE
+  @init_addressed addressed ≔ FALSE
+  end
+
+  event continue /* Evaluation always proceeds to the next part. */
+  refines continue
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ continued
+  @act_continuedOn continuedOn ≔ TRUE
+  end
+
+end

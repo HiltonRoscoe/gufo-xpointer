@@ -1,0 +1,24 @@
+machine XmlnsContinue /* An xmlns() part never identifies a subresource, so evaluation of the pointer continues. */
+
+sees XmlnsContinueCtx
+
+variables
+  phase /* Phase of this xmlns() part. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  end
+
+  event continue /* Leave this part and evaluate the next one. */
+  where
+  @grd_phase phase=pending
+  then
+  @act_phase phase ≔ continued
+  end
+
+end

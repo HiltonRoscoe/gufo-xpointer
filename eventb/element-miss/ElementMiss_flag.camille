@@ -1,0 +1,53 @@
+machine ElementMiss_flag /* A miss is not an XPointer Framework error. phase is retained. frameworkError stays false. IdentificationFailure remains the situation type in the ontology. */
+
+refines ElementMiss
+
+sees ElementMissCtx
+
+variables
+  phase /* Retained from the abstract machine. */
+  noElement /* True exactly when the part identified no element. */
+  frameworkError /* Stays false. This part's miss is not a framework error. */
+
+invariants
+  @typing_phase phase∈Phase /* phase is a phase constant. */
+  @typing_noElement noElement∈BOOL /* The miss flag is Boolean. */
+  @typing_frameworkError frameworkError∈BOOL /* The error flag is Boolean. */
+  @glue phase=missed⇔noElement=TRUE /* A miss is exactly the flag. */
+  @noFrameworkError frameworkError=FALSE /* An element() miss does not report a framework error. */
+
+events
+  event INITIALISATION
+  then
+  @init_phase phase ≔ pending
+  @init_noElement noElement ≔ FALSE
+  @init_frameworkError frameworkError ≔ FALSE
+  end
+
+  event missSyntax /* Scheme data that is not the element() syntax identifies no subresource. */
+  refines miss
+  any
+    conforming
+  where
+  @grd_phase phase=pending
+  @grd_conformingType conforming∈BOOL
+  @grd_conforming conforming=FALSE
+  then
+  @act_phase phase ≔ missed
+  @act_noElement noElement ≔ TRUE
+  end
+
+  event missUnlocated /* The name or the child sequence does not locate an element, so the part as a whole identifies nothing. */
+  refines miss
+  any
+    located
+  where
+  @grd_phase phase=pending
+  @grd_locatedType located∈BOOL
+  @grd_located located=FALSE
+  then
+  @act_phase phase ≔ missed
+  @act_noElement noElement ≔ TRUE
+  end
+
+end
